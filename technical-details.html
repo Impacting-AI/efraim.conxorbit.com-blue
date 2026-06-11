@@ -1,0 +1,975 @@
+﻿<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Technical Details &amp; Standards | L. Efraim Ltd. — Façade Engineering</title>
+  <meta name="description"
+    content="Engineering standards, calculation methodology, Israeli and international compliance, material specifications, and drawing standards for façade engineering — L. Efraim Ltd.">
+  <link rel="canonical" href="https://efraim.conxorbit.com/technical-details.html">
+  <meta property="og:title" content="Technical Details &amp; Standards | L. Efraim Ltd.">
+  <meta property="og:description"
+    content="Engineering standards, calculation methodology, Israeli and international compliance, material specifications, and drawing standards.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://efraim.conxorbit.com/technical-details.html">
+  <meta property="og:image" content="https://efraim.conxorbit.com/top-bg.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000000'/%3E%3Ctext x='50%25' y='52%25' dominant-baseline='middle' text-anchor='middle' font-family='Space Grotesk, sans-serif' font-weight='700' font-size='34' fill='%23ffd600'%3ELE%3C/text%3E%3Crect x='8' y='48' width='48' height='4' fill='%23ffd600'/%3E%3C/svg%3E">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Heebo:wght@400;500;700&display=swap&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1"
+    rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = { darkMode: "class", theme: { extend: { colors: { "primary": "#fff5dc", "on-primary": "#3a3000", "primary-container": "#ffd600", "on-primary-container": "#705d00", "background": "rgba(3, 31, 53, 1)", "on-background": "#e5e2e1", "surface": "rgba(3,31,53,0.4)", "on-surface": "#e5e2e1", "on-surface-variant": "#d0c6ab", "outline": "#999077", "outline-variant": "#4d4632", "surface-container-low": "#1D364A", "surface-container": "#2a4458", "surface-container-high": "#3A5061", "industrial-yellow": "rgba(255, 168, 0,1)" }, borderRadius: { "DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px" }, fontFamily: { "headline": ["Space Grotesk", "sans-serif"], "body": ["Inter", "sans-serif"], "mono": ["JetBrains Mono", "monospace"] } } } };
+
+    <div class="absolute inset-0 bg-gradient-to-b from-[rgba(3,31,53,0.5)] via-[rgba(3,31,53,0.5)] to-[rgba(3,31,53,0.5)]"></div>
+
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      font-size: 15px
+    }
+
+    .font-headline {
+      font-family: 'Space Grotesk', sans-serif
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 3, 'wght' 300, 'GRAD' 0, 'opsz' 20
+    }
+
+    ::-webkit-scrollbar {
+      width: 4px
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #000
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #ffd600
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      font-family: 'Space Grotesk', sans-serif
+    }
+
+    .label-caps {
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-size: 10px;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace
+    }
+
+    .divider {
+      height: 1px;
+      background-color: #ffd600;
+      opacity: 0.2;
+      width: 100%
+    }
+
+    .grid-container {
+      max-width: 1280px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 60px;
+      padding-right: 60px
+    }
+
+    @media(max-width:768px) {
+      .grid-container {
+        padding-left: 20px;
+        padding-right: 20px
+      }
+    }
+
+    .btn-sm {
+      padding: 10px 24px;
+      font-size: 10px;
+      letter-spacing: 0.15em
+    }
+
+    :root {
+      --ease-precision: cubic-bezier(0.16, 1, 0.3, 1)
+    }
+
+    [data-reveal] {
+      opacity: 0;
+      transform: translate3d(0, 28px, 0);
+      transition: opacity 0.9s var(--ease-precision), transform 1.1s var(--ease-precision);
+      transition-delay: var(--reveal-delay, 0s);
+      will-change: opacity, transform
+    }
+
+    [data-reveal].is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0)
+    }
+
+    .magnetic {
+      transition: transform 0.45s var(--ease-precision)
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: .001ms !important;
+        transition-duration: .001ms !important
+      }
+
+      [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important
+      }
+    }
+
+    .nav-link {
+      padding-bottom: 2px;
+      border-bottom: 1px solid transparent;
+      transition: color 0.3s ease, border-color 0.3s ease
+    }
+
+    .nav-link:hover {
+      color: #ffd600
+    }
+
+    .nav-link.is-active {
+      color: #ffd600;
+      border-bottom-color: #ffd600
+    }
+
+    section[id] {
+      scroll-margin-top: 84px
+    }
+
+    #backToTop {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(14px);
+      transition: opacity 0.4s var(--ease-precision), transform 0.4s var(--ease-precision), visibility 0.4s
+    }
+
+    #backToTop.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0)
+    }
+
+    #mobileMenu {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.35s var(--ease-precision)
+    }
+
+    #mobileMenu.is-open {
+      display: flex;
+      opacity: 1
+    }
+
+    .mobile-link span:last-child {
+      transition: color 0.3s var(--ease-precision), transform 0.4s var(--ease-precision)
+    }
+
+    .mobile-link:hover span:last-child {
+      color: #ffd600;
+      transform: translateX(8px)
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid #ffd600;
+      outline-offset: 3px
+    }
+
+    /* Standards table */
+    .standards-table th {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(229, 226, 225, 0.35);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 10px 0
+    }
+
+    .standards-table td {
+      font-size: 13px;
+      color: rgba(229, 226, 225, 0.7);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 14px 0;
+      vertical-align: top
+    }
+
+    .standards-table tr:hover td {
+      color: #e5e2e1;
+      background: rgba(255, 214, 0, 0.02)
+    }
+
+    .standard-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #ffd600;
+      white-space: nowrap
+    }
+
+    /* Section anchor tabs */
+    .section-tab {
+      padding: 8px 16px;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.3s, color 0.3s;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(229, 226, 225, 0.4)
+    }
+
+    .section-tab:hover,
+    .section-tab.is-active {
+      color: #FFA800;
+      border-bottom-color: #FFA800
+    }
+  </style>
+  <link rel="stylesheet" href="shared.css">
+  <noscript>
+    <style>
+      [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important
+      }
+
+      #mobileMenu {
+        display: none !important
+      }
+    </style>
+  </noscript>
+</head>
+
+<body class="bg-background text-on-background">
+
+  <!-- Skip link -->
+  <a href="#main-content"
+    class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-industrial-yellow focus:text-black focus:label-caps">Skip
+    to content</a>
+
+  <!-- Header -->
+  <header id="siteHeader"
+  class="fixed top-0 left-0 right-0 z-50 bg-transparent transition-all duration-300 py-8 md:py-10">
+        <nav class="grid-container flex justify-between items-center h-full px-6 md:px-12">
+            <a href="index.html#top" class="flex items-center" aria-label="L. Efraim — home">
+                <img loading="eager" alt="L. Efraim Ltd. Logo" class="logo-header object-contain brightness-0 invert"
+                    src="https://www.l-efraim.gnssweb.co.il/wp-content/uploads/2020/03/logo_press.png"
+                    style="max-width: 210px;">
+            </a>
+            <div class="hidden md:flex gap-7 items-center">
+                <a class="nav-link label-caps text-white/70 hover:text-[#f1a20e] transition-colors text-xs uppercase tracking-wider" href="projects.html" data-i18n="nav.projects">Projects</a>
+                <a class="nav-link label-caps text-white/70 hover:text-[#f1a20e] transition-colors text-xs uppercase tracking-wider" href="capabilities.html" data-i18n="nav.capabilities">Capabilities</a>
+                <a class="nav-link label-caps text-white/70 hover:text-[#f1a20e] transition-colors text-xs uppercase tracking-wider" href="platforms.html" data-i18n="nav.platforms">Platforms</a>
+                <a class="nav-link label-caps text-white/70 hover:text-[#f1a20e] transition-colors text-xs uppercase tracking-wider" href="parametric.html" data-i18n="nav.parametric">Parametric</a>
+                <a class="nav-link label-caps text-white/70 hover:text-[#f1a20e] transition-colors text-xs uppercase tracking-wider" href="insights.html" data-i18n="nav.insights">Insights</a>
+                <a class="nav-link label-caps text-white/70 hover:text-[#f1a20e] transition-colors text-xs uppercase tracking-wider" href="technical-details.html" data-i18n="nav.standards">Standards</a>
+                <a class="nav-link label-caps text-white/70 hover:text-[#f1a20e] transition-colors text-xs uppercase tracking-wider" href="about.html" data-i18n="nav.about">About</a>
+                <a class="nav-link label-caps text-white/70 hover:text-[#f1a20e] transition-colors text-xs uppercase tracking-wider" href="contact.html" data-i18n="nav.contact">Contact</a>
+                <div class="flex gap-2 items-center ml-2">
+                    <button class="label-caps text-[#FFA800] bg-transparent border-0 p-0 cursor-pointer text-xs font-bold"
+                        id="langEN" onclick="window.efraim?.setLocale?.('en')"
+                        aria-label="Switch to English">EN</button>
+                    <span class="w-px h-2 bg-white/20"></span>
+                    <button class="label-caps text-white/40 hover:text-white transition-colors bg-transparent border-0 p-0 cursor-pointer text-xs"
+                        id="langHE" onclick="window.efraim?.setLocale?.('he')" aria-label="עבור לעברית">עב</button>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <a class="hidden sm:inline-flex label-caps bg-[#f1a20e] text-black font-bold text-[11px] tracking-wider uppercase px-5 py-2.5 rounded-md hover:bg-white transition-all magnetic"
+                    href="contact.html" data-i18n="btn.start-project">
+                    Start a project <span
+                    class="material-symbols-outlined text-base text-black">arrow_forward</span></a>
+                <button id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"
+                    class="md:hidden w-10 h-10 flex items-center justify-center border border-white/15 text-[#f1a20e] hover:bg-[#f1a20e] hover:text-black transition-all rounded-md">
+                    <span id="menuIcon" class="material-symbols-outlined">menu</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+  <!-- Mobile menu -->
+  <div id="mobileMenu" class="fixed inset-0 z-40 bg-[#031F35]/98 backdrop-blur-xl flex-col md:hidden">
+    <div class="grid-container pt-28 pb-12 flex flex-col flex-grow">
+      <a class="mobile-link group flex items-baseline gap-5 py-5 border-b border-white/10" href="projects.html"><span
+          class="font-mono text-xs text-industrial-yellow">01</span><span
+          class="text-3xl font-headline uppercase tracking-tight text-white"
+          data-i18n="nav.projects">Projects</span></a>
+      <a class="mobile-link group flex items-baseline gap-5 py-5 border-b border-white/10"
+        href="capabilities.html"><span class="font-mono text-xs text-industrial-yellow">02</span><span
+          class="text-3xl font-headline uppercase tracking-tight text-white"
+          data-i18n="nav.capabilities">Capabilities</span></a>
+      <a class="mobile-link group flex items-baseline gap-5 py-5 border-b border-white/10" href="platforms.html"><span
+          class="font-mono text-xs text-industrial-yellow">03</span><span
+          class="text-3xl font-headline uppercase tracking-tight text-white"
+          data-i18n="nav.platforms">Platforms</span></a>
+      <a class="mobile-link group flex items-baseline gap-5 py-5 border-b border-white/10" href="parametric.html"><span
+          class="font-mono text-xs text-industrial-yellow">04</span><span
+          class="text-3xl font-headline uppercase tracking-tight text-white"
+          data-i18n="nav.parametric">Parametric</span></a>
+      <a class="mobile-link group flex items-baseline gap-5 py-5 border-b border-white/10" href="insights.html"><span
+          class="font-mono text-xs text-industrial-yellow">06</span><span
+          class="text-3xl font-headline uppercase tracking-tight text-white"
+          data-i18n="nav.insights">Insights</span></a>
+      <a class="mobile-link group flex items-baseline gap-5 py-5 border-b border-white/10 text-industrial-yellow"
+        href="technical-details.html" aria-current="page"><span
+          class="font-mono text-xs text-industrial-yellow">07</span><span
+          class="text-3xl font-headline uppercase tracking-tight text-industrial-yellow"
+          data-i18n="nav.standards">Standards</span></a>
+      <a class="mobile-link group flex items-baseline gap-5 py-5 border-b border-white/10" href="about.html"><span
+          class="font-mono text-xs text-industrial-yellow">05</span><span
+          class="text-3xl font-headline uppercase tracking-tight text-white" data-i18n="nav.about">About</span></a>
+      <a class="mobile-link group flex items-baseline gap-5 py-5 border-b border-white/10" href="contact.html"><span
+          class="font-mono text-xs text-industrial-yellow">08</span><span
+          class="text-3xl font-headline uppercase tracking-tight text-white" data-i18n="nav.contact">Contact</span></a>
+      <div class="mt-auto pt-10 flex flex-col gap-6">
+        <a class="inline-block text-center bg-industrial-yellow text-black btn-sm label-caps hover:bg-white transition-all uppercase"
+          href="contact.html" data-i18n="btn.start-project">Start a project</a>
+        <div class="flex items-center justify-between">
+          <div class="flex gap-3 items-center">
+            <button class="label-caps text-industrial-yellow bg-transparent border-0 p-0 cursor-pointer"
+              id="langENMobile" onclick="window.efraim?.setLocale?.('en')" aria-label="Switch to English">EN</button>
+            <span class="w-px h-3 bg-white/20"></span>
+            <button
+              class="label-caps text-white/40 hover:text-white transition-colors bg-transparent border-0 p-0 cursor-pointer"
+              id="langHEMobile" onclick="window.efraim?.setLocale?.('he')" aria-label="עבור לעברית">עב</button>
+          </div>
+          <a href="mailto:lior@design-le.co.il"
+            class="label-caps text-white/40 hover:text-industrial-yellow transition-colors">lior@design-le.co.il</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+
+    <!-- Page Hero -->
+    <section class="relative bg-black pt-14 overflow-hidden">
+      <div class="absolute inset-0">
+        <img loading="eager" fetchpriority="high" src="top-bg.webp" alt="" aria-hidden="true"
+          class="w-full h-full object-cover opacity-15 saturate-50">
+          <div class="absolute inset-0 bg-gradient-to-b from-[rgba(3,31,53,0.5)] via-[rgba(3,31,53,0.5)] to-[rgba(3,31,53,0.5)]"></div>
+      </div>
+      <div class="relative z-10 grid-container py-20 md:py-28">
+        <div data-reveal data-reveal-on-load style="--reveal-delay:0.1s" class="label-caps text-industrial-yellow mb-5"
+          data-i18n="standards.label">Engineering Standards · Technical Documentation</div>
+        <h1 data-reveal data-reveal-on-load style="--reveal-delay:0.2s"
+          class="text-5xl md:text-7xl text-white font-headline font-bold tracking-tighter leading-none mb-6">
+          Technical<br><span class="text-industrial-yellow">Details</span>
+        </h1>
+        <p data-reveal data-reveal-on-load style="--reveal-delay:0.35s"
+          class="text-on-surface-variant text-base md:text-lg leading-relaxed max-w-2xl">
+          The engineering standards, calculation methodology, compliance framework, material specifications, and drawing
+          standards that underpin every L. Efraim project. This is the technical foundation we operate from.
+        </p>
+      </div>
+      <!-- Section anchor tabs -->
+      <div class="relative z-10 border-t border-white/10">
+        <div class="grid-container">
+          <div class="flex gap-0 overflow-x-auto scrollbar-none">
+            <a href="#standards" class="section-tab whitespace-nowrap">Standards</a>
+            <a href="#methodology" class="section-tab whitespace-nowrap">Methodology</a>
+            <a href="#compliance" class="section-tab whitespace-nowrap">Compliance</a>
+            <a href="#materials" class="section-tab whitespace-nowrap">Materials</a>
+            <a href="#drawings" class="section-tab whitespace-nowrap">Drawings</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Engineering Standards -->
+    <section id="standards" class="py-16 bg-background">
+      <div class="grid-container">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16">
+          <div class="lg:col-span-4">
+            <div data-reveal class="label-caps text-industrial-yellow mb-4">01 · Engineering Standards</div>
+            <h2 data-reveal style="--reveal-delay:0.1s"
+              class="text-3xl md:text-4xl font-headline text-white uppercase tracking-tight mb-6">Israeli &amp;
+              International Codes</h2>
+            <p data-reveal style="--reveal-delay:0.2s" class="text-on-surface-variant text-sm leading-relaxed">
+              L. Efraim designs and details façade systems to the full stack of Israeli Standards Institute (SII)
+              requirements, the applicable European EN/CEN norms, and the CWCT (Centre for Window and Cladding
+              Technology) standards where Israeli codes are silent. All structural calculations are performed to the
+              current edition of the applicable code; calculations are peer-reviewed internally before issue.
+            </p>
+          </div>
+          <div class="lg:col-span-8">
+            <div data-reveal style="--reveal-delay:0.15s" class="standards-section">
+              <h3 class="label-caps text-white/50 mb-8">Israeli Standards (SII)</h3>
+              <table class="standards-table w-full border-collapse mb-10">
+                <thead>
+                  <tr>
+                    <th class="text-left w-40">Standard</th>
+                    <th class="text-left">Title &amp; Application</th>
+                    <th class="text-left w-32">Scope</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="standard-code">IS 1202</span></td>
+                    <td>Windows, Doors and Building Closures — Performance Classification and Testing</td>
+                    <td class="font-mono text-xs text-white/40">Primary</td>
+                  </tr>
+                  <tr>
+                    <td><span class="standard-code">IS 1291</span></td>
+                    <td>Thermal Insulation of Buildings — Envelope Requirements</td>
+                    <td class="font-mono text-xs text-white/40">Thermal</td>
+                  </tr>
+                  <tr>
+                    <td><span class="standard-code">IS 1045</span></td>
+                    <td>Thermal Comfort in Buildings — Climate Zones and U-Value Requirements</td>
+                    <td class="font-mono text-xs text-white/40">Energy</td>
+                  </tr>
+                  <tr>
+                    <td><span class="standard-code">IS 5281</span></td>
+                    <td>Green Building Standard — Materials and Envelope Credits</td>
+                    <td class="font-mono text-xs text-white/40">Green</td>
+                  </tr>
+                  <tr>
+                    <td><span class="standard-code">IS 466</span></td>
+                    <td>Structural Design Loads — Wind, Seismic and Live Loads</td>
+                    <td class="font-mono text-xs text-white/40">Structural</td>
+                  </tr>
+                  <tr>
+                    <td><span class="standard-code">IS 6200</span></td>
+                    <td>Aluminium Alloys for Building Applications — Composition and Properties</td>
+                    <td class="font-mono text-xs text-white/40">Materials</td>
+                  </tr>
+                </tbody>
+              </table>
+              <h3 class="label-caps text-white/50 mb-8">European and International Standards</h3>
+              <table class="standards-table w-full border-collapse">
+                <thead>
+                  <tr>
+                    <th class="text-left w-40">Standard</th>
+                    <th class="text-left">Title &amp; Application</th>
+                    <th class="text-left w-32">Scope</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="standard-code">EN 13830</span></td>
+                    <td>Curtain Walling — Product Standard. Air, Water, Wind Resistance Classification</td>
+                    <td class="font-mono text-xs text-white/40">Curtain Wall</td>
+                  </tr>
+                  <tr>
+                    <td><span class="standard-code">EN 12179</span></td>
+                    <td>Curtain Walling — Resistance to Wind Load — Test Method</td>
+                    <td class="font-mono text-xs text-white/40">Structural</td>
+                  </tr>
+                  <tr>
+                    <td><span class="standard-code">EN 12178</span></td>
+                    <td>Curtain Walling — Watertightness — Test Method</td>
+                    <td class="font-mono text-xs text-white/40">Watertight</td>
+                  </tr>
+                  <tr>
+                    <td><span class="standard-code">EN 755</span></td>
+                    <td>Aluminium and Alloys — Extruded Rod/Bar/Tube — Tolerances and Dimensions</td>
+                    <td class="font-mono text-xs text-white/40">Aluminium</td>
+                  </tr>
+                  <tr>
+                    <td><span class="standard-code">EN 14509</span></td>
+                    <td>Self-Supporting Double Skin Metal Faced Insulating Panels — Sandwich Panels</td>
+                    <td class="font-mono text-xs text-white/40">Composite</td>
+                  </tr>
+                  <tr>
+                    <td><span class="standard-code">CWCT TN64</span></td>
+                    <td>Standard for Systemised Building Envelopes — Façade System Test Protocol</td>
+                    <td class="font-mono text-xs text-white/40">Testing</td>
+                  </tr>
+                  <tr>
+                    <td><span class="standard-code">ISO 12944</span></td>
+                    <td>Paints and Varnishes — Corrosion Protection — Corrosivity Categories</td>
+                    <td class="font-mono text-xs text-white/40">Corrosion</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-sep"></div>
+
+    <!-- 2. Calculation Methodology -->
+    <section id="methodology" class="py-16 bg-surface">
+      <div class="grid-container">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16">
+          <div class="lg:col-span-4">
+            <div data-reveal class="label-caps text-industrial-yellow mb-4">02 · Calculation Methodology</div>
+            <h2 data-reveal style="--reveal-delay:0.1s"
+              class="text-3xl md:text-4xl font-headline text-white uppercase tracking-tight mb-6">How We Engineer the
+              Numbers</h2>
+            <p data-reveal style="--reveal-delay:0.2s" class="text-on-surface-variant text-sm leading-relaxed mb-4">
+              Every façade element — from glass sizing to anchor pull-out to sealant joint width — is calculated from
+              first principles, documented in a formal calculation package, and internally reviewed before the design is
+              issued for construction.
+            </p>
+            <p data-reveal style="--reveal-delay:0.3s" class="text-on-surface-variant text-sm leading-relaxed">
+              We do not rely on vendor sizing tables or product literature for structural values. All structural
+              assessments use the applicable code approach with explicitly stated load cases, safety factors, and
+              material properties.
+            </p>
+          </div>
+          <div class="lg:col-span-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div data-reveal style="--reveal-delay:0.05s" class="bg-background p-6 border border-white/8">
+                <div class="label-caps text-industrial-yellow mb-3">Wind Load Analysis</div>
+                <h3 class="text-lg font-headline text-white uppercase tracking-tight mb-3">Pressure &amp; Suction</h3>
+                <p class="text-on-surface-variant text-xs leading-relaxed">Wind pressure and suction calculated per IS
+                  466 and EN 1991-1-4 for the project location, building category, and terrain. Design loads include
+                  local pressure coefficients for corners and parapets, which routinely govern panel and fixing design.
+                </p>
+              </div>
+              <div data-reveal style="--reveal-delay:0.1s" class="bg-background p-6 border border-white/8">
+                <div class="label-caps text-industrial-yellow mb-3">Glass Sizing</div>
+                <h3 class="text-lg font-headline text-white uppercase tracking-tight mb-3">Structural Glazing</h3>
+                <p class="text-on-surface-variant text-xs leading-relaxed">Glass panels sized per IS 1202 Annex and EN
+                  13474 for the design wind load, glass type, and edge support conditions. All glass specifications
+                  include a breakage probability check and, for overhead or structural applications, a post-breakage
+                  behaviour assessment.</p>
+              </div>
+              <div data-reveal style="--reveal-delay:0.15s" class="bg-background p-6 border border-white/8">
+                <div class="label-caps text-industrial-yellow mb-3">Thermal Performance</div>
+                <h3 class="text-lg font-headline text-white uppercase tracking-tight mb-3">U-Value &amp; Condensation
+                </h3>
+                <p class="text-on-surface-variant text-xs leading-relaxed">Thermal transmittance (U-value) calculated
+                  per EN ISO 12631 for curtain wall assemblies and EN ISO 10211 for thermal bridge assessment.
+                  Condensation risk evaluated to EN ISO 13788 for all fixed-frame and glazing bar details.</p>
+              </div>
+              <div data-reveal style="--reveal-delay:0.2s" class="bg-background p-6 border border-white/8">
+                <div class="label-caps text-industrial-yellow mb-3">Fixing &amp; Anchor Design</div>
+                <h3 class="text-lg font-headline text-white uppercase tracking-tight mb-3">Pull-out &amp; Shear</h3>
+                <p class="text-on-surface-variant text-xs leading-relaxed">Anchor and fixing design to EN 1993-1-8
+                  (steel connections) or ETA-assessed anchors per EN 1992-4 for concrete substrates. All fixing
+                  calculations documented with load combination tables and resistance check summaries.</p>
+              </div>
+              <div data-reveal style="--reveal-delay:0.25s" class="bg-background p-6 border border-white/8">
+                <div class="label-caps text-industrial-yellow mb-3">Sealant Joint Design</div>
+                <h3 class="text-lg font-headline text-white uppercase tracking-tight mb-3">Movement &amp; Adhesion</h3>
+                <p class="text-on-surface-variant text-xs leading-relaxed">Sealant joint widths calculated from total
+                  movement (thermal + structural + construction tolerance) per ETAG 002 and sealant manufacturer
+                  technical data. Movement capacity verified against manufacturer-specified extension/compression limits
+                  with a minimum 1.5 safety factor.</p>
+              </div>
+              <div data-reveal style="--reveal-delay:0.3s" class="bg-background p-6 border border-white/8">
+                <div class="label-caps text-industrial-yellow mb-3">Acoustic Performance</div>
+                <h3 class="text-lg font-headline text-white uppercase tracking-tight mb-3">Sound Reduction</h3>
+                <p class="text-on-surface-variant text-xs leading-relaxed">Acoustic performance estimated per EN ISO
+                  717-1 (Rw rating) using glass make-up and frame acoustic data. For projects with specified noise
+                  criteria (near highways, Ben Gurion Airport influence zone), full acoustic glazing specifications are
+                  prepared and coordinated with the acoustic consultant.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-sep"></div>
+
+    <!-- 3. Compliance -->
+    <section id="compliance" class="py-16 bg-background">
+      <div class="grid-container">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16">
+          <div class="lg:col-span-4">
+            <div data-reveal class="label-caps text-industrial-yellow mb-4">03 · Compliance</div>
+            <h2 data-reveal style="--reveal-delay:0.1s"
+              class="text-3xl md:text-4xl font-headline text-white uppercase tracking-tight mb-6">Israeli &amp;
+              International Compliance</h2>
+            <p data-reveal style="--reveal-delay:0.2s" class="text-on-surface-variant text-sm leading-relaxed">
+              Compliance in Israeli construction requires navigating a dual framework: the SII (Standards Institute of
+              Israel) mandatory standards, which have legal force under the Planning and Building Law, and the
+              international standards to which Israeli practice increasingly refers for gaps and for export-oriented
+              projects.
+            </p>
+          </div>
+          <div class="lg:col-span-8">
+            <div data-reveal style="--reveal-delay:0.1s" class="space-y-6">
+              <div class="standards-section py-6">
+                <h3 class="text-lg font-headline text-white uppercase tracking-tight mb-3">Building Permit (היתר בנייה)
+                  Requirements</h3>
+                <p class="text-on-surface-variant text-sm leading-relaxed">Façade engineering documentation submitted
+                  for building permit must comply with IS 1202 (window and cladding performance), applicable structural
+                  standards (IS 466), and the SII energy efficiency requirements. L. Efraim prepares all permit-stage
+                  documentation in the format required by the relevant local authority.</p>
+              </div>
+              <div class="standards-section py-6">
+                <h3 class="text-lg font-headline text-white uppercase tracking-tight mb-3">Fire Performance</h3>
+                <p class="text-on-surface-variant text-sm leading-relaxed">External wall fire performance requirements
+                  in Israel follow IS 1099 (building fire safety) and the Ministry of Interior fire regulations.
+                  Ventilated cladding systems above a specified height require a fire barrier specification, which L.
+                  Efraim coordinates with the fire engineer. For export projects, EN 13501 classification applies.</p>
+              </div>
+              <div class="standards-section py-6">
+                <h3 class="text-lg font-headline text-white uppercase tracking-tight mb-3">Access &amp; Maintenance
+                  Compliance</h3>
+                <p class="text-on-surface-variant text-sm leading-relaxed">All façade designs include a maintenance
+                  access strategy compliant with IS 5599 (safety in maintenance of buildings) and, where required, a
+                  Building Maintenance Unit (BMU) or rope access specification. Maintenance access documentation is
+                  issued as a standalone deliverable at project handover.</p>
+              </div>
+              <div class="standards-section py-6">
+                <h3 class="text-lg font-headline text-white uppercase tracking-tight mb-3">Export &amp; International
+                  Projects</h3>
+                <p class="text-on-surface-variant text-sm leading-relaxed">For projects in the EU, the UK, or the US, L.
+                  Efraim's engineering documentation is prepared to the applicable jurisdiction's standards — EN 13830 /
+                  EN Eurocodes for Europe, BS 8300 and CWCT for the UK, ASCE 7 and ASTM E1300 for the US. All
+                  calculations and specifications are issued in English.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-sep"></div>
+
+    <!-- 4. Material Specifications -->
+    <section id="materials" class="py-16 bg-surface">
+      <div class="grid-container">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16">
+          <div class="lg:col-span-4">
+            <div data-reveal class="label-caps text-industrial-yellow mb-4">04 · Material Specifications</div>
+            <h2 data-reveal style="--reveal-delay:0.1s"
+              class="text-3xl md:text-4xl font-headline text-white uppercase tracking-tight mb-6">Standard Material
+              Grades</h2>
+            <p data-reveal style="--reveal-delay:0.2s" class="text-on-surface-variant text-sm leading-relaxed">
+              L. Efraim specifies materials by alloy, temper, surface treatment, and test certification — not by trade
+              name. The grades below represent our standard baseline specification; project-specific requirements may
+              call for different grades or additional testing.
+            </p>
+          </div>
+          <div class="lg:col-span-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/8">
+              <!-- Material cards -->
+              <div data-reveal style="--reveal-delay:0.05s" class="bg-background p-6">
+                <div class="standards-badge mb-3">Extrusion</div>
+                <h3 class="text-base font-headline text-white uppercase tracking-tight mb-2">Aluminium Alloy 6063-T5 /
+                  T6</h3>
+                <p class="text-on-surface-variant text-xs leading-relaxed mb-3">Primary structural extrusions. 0.2%
+                  proof stress: 110 MPa (T5) / 160 MPa (T6). Surface finish: anodised (20 μm coastal, 15 μm inland) or
+                  PVDF powder coat to Qualicoat Class 2.</p>
+                <div class="font-mono text-xs text-white/30">IS EN 755-9 · Dimension tolerances</div>
+              </div>
+              <div data-reveal style="--reveal-delay:0.1s" class="bg-background p-6">
+                <div class="standards-badge mb-3">Sheet / Plate</div>
+                <h3 class="text-base font-headline text-white uppercase tracking-tight mb-2">Aluminium Alloy 5005-H34 /
+                  5052-H32</h3>
+                <p class="text-on-surface-variant text-xs leading-relaxed mb-3">Sheet cladding panels and composite
+                  facings. 5005 for anodised finish applications; 5052-H32 for higher strength requirements. Sheet
+                  thickness: 2.0–4.0 mm standard, up to 6.0 mm for structural sheet.</p>
+                <div class="font-mono text-xs text-white/30">IS EN 485-2 · Mechanical properties</div>
+              </div>
+              <div data-reveal style="--reveal-delay:0.15s" class="bg-background p-6">
+                <div class="standards-badge mb-3">Structural Sealant</div>
+                <h3 class="text-base font-headline text-white uppercase tracking-tight mb-2">Two-part Neutral Silicone
+                  (SSG-grade)</h3>
+                <p class="text-on-surface-variant text-xs leading-relaxed mb-3">Structural silicone glazing per ETAG
+                  002. ETA-assessed products only. Tensile adhesion minimum 0.14 N/mm² (design value after safety
+                  factor). Compatibility tested with all contact materials prior to installation.</p>
+                <div class="font-mono text-xs text-white/30">ETAG 002 · Part 1 Supported</div>
+              </div>
+              <div data-reveal style="--reveal-delay:0.2s" class="bg-background p-6">
+                <div class="standards-badge mb-3">Weather Sealant</div>
+                <h3 class="text-base font-headline text-white uppercase tracking-tight mb-2">One-part Neutral Cure
+                  Silicone</h3>
+                <p class="text-on-surface-variant text-xs leading-relaxed mb-3">Façade weather sealing. Movement
+                  capability: ±25% of joint width. Shore A hardness: 20–35 (post-cure). Durability: 25-year minimum
+                  service life in coastal C4 exposure. UV resistance to IS EN ISO 11664.</p>
+                <div class="font-mono text-xs text-white/30">IS EN 15651 · Weather seals</div>
+              </div>
+              <div data-reveal style="--reveal-delay:0.25s" class="bg-background p-6">
+                <div class="standards-badge mb-3">Structural Glass</div>
+                <h3 class="text-base font-headline text-white uppercase tracking-tight mb-2">Heat-Strengthened / Fully
+                  Tempered</h3>
+                <p class="text-on-surface-variant text-xs leading-relaxed mb-3">Structural glazing: heat-strengthened
+                  (HS) or fully tempered (FT) to IS EN 1863/12150. All glass in overhead or overhead-risk positions:
+                  laminated with PVB interlayer minimum 1.52 mm. Low-e coating: soft coat, Ug ≤ 1.1 W/m²K standard.</p>
+                <div class="font-mono text-xs text-white/30">IS EN 13474 · Glass sizing</div>
+              </div>
+              <div data-reveal style="--reveal-delay:0.3s" class="bg-background p-6">
+                <div class="standards-badge mb-3">Thermal Break</div>
+                <h3 class="text-base font-headline text-white uppercase tracking-tight mb-2">PA66 GF25 Polyamide Strut
+                </h3>
+                <p class="text-on-surface-variant text-xs leading-relaxed mb-3">Polyamide 66 with 25% glass fibre
+                  reinforcement. Thermal conductivity: ≤ 0.30 W/m·K. Creep resistance tested per EN 14024. All thermally
+                  broken systems to achieve Uf ≤ 1.6 W/m²K (frame U-value) for IS 1045 compliance.</p>
+                <div class="font-mono text-xs text-white/30">EN 14024 · Mechanical performance</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-sep"></div>
+
+    <!-- 5. Drawing Standards -->
+    <section id="drawings" class="py-16 bg-background">
+      <div class="grid-container">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16">
+          <div class="lg:col-span-4">
+            <div data-reveal class="label-caps text-industrial-yellow mb-4">05 · Drawing Standards</div>
+            <h2 data-reveal style="--reveal-delay:0.1s"
+              class="text-3xl md:text-4xl font-headline text-white uppercase tracking-tight mb-6">Documentation &amp;
+              CAD Standards</h2>
+            <p data-reveal style="--reveal-delay:0.2s" class="text-on-surface-variant text-sm leading-relaxed mb-4">
+              Drawing quality is not peripheral to engineering quality — it is engineering quality made visible. A
+              fabricator who misreads a dimension because of a poorly drawn detail produces a defective component. L.
+              Efraim's drawing standards are designed to eliminate ambiguity, not just meet minimum requirements.
+            </p>
+            <p data-reveal style="--reveal-delay:0.3s" class="text-on-surface-variant text-sm leading-relaxed">
+              All drawings are issued as DWG (AutoCAD 2018 compatible), PDF, and DXF. BIM deliverables (IFC, RVT) are
+              available on request.
+            </p>
+          </div>
+          <div class="lg:col-span-8">
+            <div class="space-y-0">
+              <!-- Drawing types list -->
+              <div data-reveal style="--reveal-delay:0.05s" class="flex gap-6 py-7 border-b border-white/8 items-start">
+                <div class="font-mono text-xs text-industrial-yellow pt-0.5 w-8 shrink-0">GA</div>
+                <div>
+                  <h3 class="text-base font-headline text-white uppercase tracking-tight mb-2">General Arrangement (GA)
+                    Drawings</h3>
+                  <p class="text-on-surface-variant text-xs leading-relaxed">1:50 / 1:100 scale elevations, sections,
+                    and plans showing the complete façade layout, panel module, grid lines, and reference dimensions. GA
+                    drawings form the contract drawing set and are issued to the structural and architectural team for
+                    coordination.</p>
+                </div>
+              </div>
+              <div data-reveal style="--reveal-delay:0.1s" class="flex gap-6 py-7 border-b border-white/8 items-start">
+                <div class="font-mono text-xs text-industrial-yellow pt-0.5 w-8 shrink-0">DD</div>
+                <div>
+                  <h3 class="text-base font-headline text-white uppercase tracking-tight mb-2">Detail Drawings</h3>
+                  <p class="text-on-surface-variant text-xs leading-relaxed">1:5 / 1:10 scale details at every unique
+                    junction: sill, head, jamb, corner, parapet, floor-line transition, and movement joint. All critical
+                    dimensions annotated; sealant joint widths, bite dimensions, and clearance gaps explicitly
+                    specified. Minimum detail count is determined by the facade complexity; no junction is left
+                    undetailed.</p>
+                </div>
+              </div>
+              <div data-reveal style="--reveal-delay:0.15s" class="flex gap-6 py-7 border-b border-white/8 items-start">
+                <div class="font-mono text-xs text-industrial-yellow pt-0.5 w-8 shrink-0">SH</div>
+                <div>
+                  <h3 class="text-base font-headline text-white uppercase tracking-tight mb-2">Shop Drawings</h3>
+                  <p class="text-on-surface-variant text-xs leading-relaxed">Factory-ready drawings for each component
+                    type: extruded profiles (with cutting lists and hole patterns), fabricated sheet metal parts (with
+                    fold lines, punch data, and finish code), and assembly drawings for curtain wall units. All shop
+                    drawings reference the parent GA and detail drawings and include a revision history.</p>
+                </div>
+              </div>
+              <div data-reveal style="--reveal-delay:0.2s" class="flex gap-6 py-7 border-b border-white/8 items-start">
+                <div class="font-mono text-xs text-industrial-yellow pt-0.5 w-8 shrink-0">PS</div>
+                <div>
+                  <h3 class="text-base font-headline text-white uppercase tracking-tight mb-2">Panel Schedules &amp;
+                    Dimension Tables</h3>
+                  <p class="text-on-surface-variant text-xs leading-relaxed">Parametrically generated panel dimension
+                    tables listing every panel by unique ID, with width, height, area, glass specification, opening
+                    direction (if applicable), and fixing insert positions. For parametric projects, the schedule is
+                    generated directly from the 3D model via our FlatForge platform, eliminating transcription errors.
+                  </p>
+                </div>
+              </div>
+              <div data-reveal style="--reveal-delay:0.25s" class="flex gap-6 py-7 border-b border-white/8 items-start">
+                <div class="font-mono text-xs text-industrial-yellow pt-0.5 w-8 shrink-0">CNC</div>
+                <div>
+                  <h3 class="text-base font-headline text-white uppercase tracking-tight mb-2">CNC-Ready Data Output
+                  </h3>
+                  <p class="text-on-surface-variant text-xs leading-relaxed">DXF flat pattern files for CNC cutting and
+                    punching, with consistent layer naming convention and verified closed-loop geometry. Data is tested
+                    in our FlatForge simulation environment before delivery to the factory. Delivered alongside
+                    human-readable PDF drawings for QA reference.</p>
+                </div>
+              </div>
+              <div data-reveal style="--reveal-delay:0.3s" class="flex gap-6 py-7 items-start">
+                <div class="font-mono text-xs text-industrial-yellow pt-0.5 w-8 shrink-0">BIM</div>
+                <div>
+                  <h3 class="text-base font-headline text-white uppercase tracking-tight mb-2">BIM &amp; IFC
+                    Deliverables</h3>
+                  <p class="text-on-surface-variant text-xs leading-relaxed">Revit models (RVT) and IFC exports
+                    available on BIM-specified projects. Our BIM deliverables comply with the project BIM Execution Plan
+                    (BEP), including LOD specification, coordinate system, and naming convention. We participate in
+                    clash detection reviews and issue model updates on the agreed revision cycle.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="relative min-h-screen font-sans w-full bg-cover bg-center bg-no-repeat px-4 py-16 flex flex-col justify-between items-center" 
+         style="background-image: url('top-bg.webp');">
+  
+  <div class="absolute inset-0 bg-[#031F3599] z-0"></div>
+
+  <div class="hidden md:block h-1"></div>
+
+  <div class="relative z-10 w-full max-w-3xl bg-[#031F35] backdrop-blur-sm rounded-md p-8 md:p-12 border border-white/5 shadow-2xl my-auto">
+    <div class="flex flex-col items-center text-center max-w-2xl mx-auto">
+      
+      <span class="text-[10px] md:text-[10px] tracking-[0.25em] uppercase text-[#E5A91A] mb-6 " style="--reveal-delay:0.2s">
+        Start a Project
+      </span>
+
+      <h3 class="text-white text-[20px] md:text-2xl font-normal tracking-wide mb-1">
+        Ready to start a project
+      </h3>
+      <h2 class="text-white text-5xl md:text-5xl lg:text-5xl font-normal tracking-tight mb-8">
+        Let's Talk.
+      </h2>
+
+      <p style="--reveal-delay:0.1s" class="text-[#8C8674] text-[16px] md:text-[16px] font-normal leading-relaxed max-w-xl mb-10 font-light">
+        Whether you're an architect with a complex façade brief, a developer needing production-oriented Designing, or a contractor looking for a technical partner — we'd like to hear about your project.
+      </p>
+
+      <form class="w-full flex items-stretch border-2 border-[#1D364A] p-0.5 rounded-sm mb-12" aria-label="Newsletter signup">
+        <label for="newsletter-email" class="sr-only">Email address</label>
+        <input
+        id="newsletter-email"
+        type="email"
+        placeholder="ENTER YOUR EMAIL"
+        class="w-full bg-[#1D364A] px-4 py-4 text-white placeholder-gray-500 text-xs tracking-widest font-mono uppercase
+               border-0 outline-none focus:outline-none focus:ring-0 focus:border-transparent"
+      />
+        <button 
+          type="submit"
+          class="bg-[#F3A913] text-black font-medium text-xs md:text-sm tracking-widest uppercase px-6 md:px-10 transition-colors duration-200 hover:bg-white whitespace-nowrap"
+        >
+          Subscribe
+        </button>
+      </form>
+
+      <div class="w-full border-t border-gray-800/60 mb-6"></div>
+
+      <a href="#" class="w-full flex items-center justify-between text-gray-300 group hover:text-white transition-colors duration-200 py-2">
+        <span class="text-base md:text-[20px] font-500 tracking-wide">Call for a Assistance</span>
+        <svg class="w-5 h-5 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10" />
+        </svg>
+      </a>
+
+    </div>
+  </div>
+
+  <div class="relative z-10 w-full max-w-6xl flex flex-col md:flex-row justify-center items-center gap-6 md:gap-12 text-gray-400 text-[11px] tracking-wider pt-8 mt-8 font-mono">
+    
+    <div class="flex items-center gap-2">
+      <svg class="w-3.5 h-3.5 text-[#F3A913]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+      </svg>
+      <a href="tel:0772116566" class="text-white text-[12px]">077-2116566</a>
+      <span class="text-gray-700">|</span>
+      <a href="tel:0505782050" class="text-white text-[12px]">050-5782050</a>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <svg class="w-3.5 h-3.5 text-[#F3A913]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+      </svg>
+      <a href="mailto:lior@design-le.co.il" class=" text-[12px] text-white transition-colors lowercase">lior@design-le.co.il</a>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <svg class="w-3.5 h-3.5 text-[#F3A913]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+      </svg>
+      <span class="text-white text-[12px]">19 Sakharov St., Rishon LeZion, Israel</span>
+    </div>
+
+  </div>
+</section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer relative w-full h-screen bg-[#031F35] text-[#555555] font-sans px-6 pb-4 md:px-10 flex flex-col justify-end overflow-hidden selection:bg-zinc-800 selection:text-white">
+  
+    <div class="absolute inset-0 z-0 flex items-center justify-center p-4 md:p-12">
+      <button onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <img 
+          src="logo_press.png" 
+          alt="L. EFRAIM LTD Logo Background" 
+          class="w-full h-full max-w-[67.5vw] max-h-[56.25vh] object-contain object-center pointer-events-none select-none"
+        />
+      </button>
+    </div>
+  
+    <div class="absolute inset-0 z-10 bg-[#031F3570] pointer-events-none"></div>
+  
+    <div class="relative z-20 w-full max-w-[1800px] mx-auto flex flex-col space-y-4 md:space-y-0 md:flex-row md:justify-between md:items-center text-[10px] tracking-[0.2em] font-medium uppercase pb-2 border-t border-zinc-900/30 pt-4">
+      
+      <div class="text-center text-[10px] md:text-left order-2 md:order-1 text-[#354C5D]">
+        &copy; 2026 L. EFRAIM LTD. ALL RIGHTS RESERVED
+      </div>
+  
+      <div class="text-center text-[10px] md:text-right order-3 text-[#3A5061] tracking-[0.15em]">
+        Designed by <span class="text-[#3A5061]">efraim</span>
+      </div>
+  
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button id="backToTop" aria-label="Back to top"
+    class="fixed bottom-6 right-6 z-50 w-14 h-14 flex items-center justify-center group">
+    <svg class="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 56 56" aria-hidden="true">
+      <circle cx="28" cy="28" r="25" fill="#031F35" stroke="rgba(255,214,0,0.18)" stroke-width="2"></circle>
+      <circle id="ringProgress" class="ring-progress" cx="28" cy="28" r="25" fill="none" stroke="#F1A20E"
+        stroke-width="2" stroke-linecap="round" stroke-dasharray="157" stroke-dashoffset="157"></circle>
+    </svg>
+    <span
+      class="material-symbols-outlined text-[#F1A20E] relative z-10 group-hover:-translate-y-0.5 transition-transform">arrow_upward</span>
+  </button>
+
+  <script src="shared.js" defer></script>
+  <script src="i18n.js" defer></script>
+
+  <!-- Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Technical Details & Standards | L. Efraim Ltd.",
+    "url": "https://efraim.conxorbit.com/technical-details.html",
+    "description": "Engineering standards, calculation methodology, compliance, material specifications, and drawing standards for façade engineering.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "L. Efraim Ltd.",
+      "url": "https://efraim.conxorbit.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "19 Sakharov St.",
+        "addressLocality": "Rishon LeZion",
+        "addressCountry": "IL"
+      }
+    }
+  }
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,686 @@
+﻿<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Platforms | L. Efraim Ltd. — PanelX &amp; FlatForge</title>
+  <meta name="description"
+    content="L. Efraim digital engineering platforms: PanelX for real-time façade panel management and FlatForge for AI-powered 3D-to-2D CAD automation.">
+  <link rel="canonical" href="https://efraim.conxorbit.com/platforms.html">
+  <meta property="og:title" content="Platforms | L. Efraim Ltd. — PanelX & FlatForge">
+  <meta property="og:description"
+    content="PanelX and FlatForge — in-house digital platforms for panel optimisation and flat-pattern generation.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://efraim.conxorbit.com/platforms.html">
+  <meta property="og:image" content="https://efraim.conxorbit.com/top-bg.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000000'/%3E%3Ctext x='50%25' y='52%25' dominant-baseline='middle' text-anchor='middle' font-family='Space Grotesk, sans-serif' font-weight='700' font-size='34' fill='%23ffd600'%3ELE%3C/text%3E%3Crect x='8' y='48' width='48' height='4' fill='%23ffd600'/%3E%3C/svg%3E">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Heebo:wght@400;500;700&display=swap&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1"
+    rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = { darkMode: "class", theme: { extend: { colors: { "primary": "#fff5dc", "on-primary": "#3a3000", "primary-container": "#ffd600", "on-primary-container": "#705d00", "background": "rgba(3, 31, 53, 1)", "on-background": "#e5e2e1", "surface": "#354C5D", "on-surface": "#e5e2e1", "on-surface-variant": "#d0c6ab", "outline": "#999077", "outline-variant": "#4d4632", "surface-container-low": "#1D364A", "surface-container": "#2a4458", "surface-container-high": "#3A5061", "industrial-yellow": "rgba(255, 168, 0,1)" }, borderRadius: { "DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px" }, fontFamily: { "headline": ["Space Grotesk", "sans-serif"], "body": ["Inter", "sans-serif"], "mono": ["JetBrains Mono", "monospace"] } } } };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      font-size: 15px
+    }
+
+    .font-headline {
+      font-family: 'Space Grotesk', sans-serif
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 3, 'wght' 300, 'GRAD' 0, 'opsz' 20
+    }
+
+    ::-webkit-scrollbar {
+      width: 4px
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #000
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #ffd600
+    }
+
+    h1,
+    h2,
+    h3 {
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      font-family: 'Space Grotesk', sans-serif
+    }
+
+    .label-caps {
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-size: 10px;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace
+    }
+
+    .divider {
+      height: 1px;
+      background-color: #ffd600;
+      opacity: 0.2;
+      width: 100%
+    }
+
+    .grid-container {
+      max-width: 1280px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 60px;
+      padding-right: 60px
+    }
+
+    @media(max-width:768px) {
+      .grid-container {
+        padding-left: 20px;
+        padding-right: 20px
+      }
+    }
+
+    .btn-sm {
+      padding: 10px 24px;
+      font-size: 10px;
+      letter-spacing: 0.15em
+    }
+
+    :root {
+      --ease-precision: cubic-bezier(0.16, 1, 0.3, 1)
+    }
+
+    [data-reveal] {
+      opacity: 0;
+      transform: translate3d(0, 28px, 0);
+      transition: opacity 0.9s var(--ease-precision), transform 1.1s var(--ease-precision);
+      transition-delay: var(--reveal-delay, 0s);
+      will-change: opacity, transform
+    }
+
+    [data-reveal].is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0)
+    }
+
+    [data-reveal="scale"] {
+      transform: translate3d(0, 16px, 0) scale(0.97)
+    }
+
+    [data-reveal="scale"].is-visible {
+      transform: translate3d(0, 0, 0) scale(1)
+    }
+
+    .magnetic {
+      transition: transform 0.45s var(--ease-precision)
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: .001ms !important;
+        transition-duration: .001ms !important
+      }
+
+      [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important
+      }
+    }
+
+    .nav-link {
+      padding-bottom: 2px;
+      border-bottom: 1px solid transparent;
+      transition: color 0.3s ease, border-color 0.3s ease
+    }
+
+    .nav-link:hover {
+      color: #ffd600
+    }
+
+    .nav-link.is-active {
+      color: #ffd600;
+      border-bottom-color: #ffd600
+    }
+
+    section[id] {
+      scroll-margin-top: 84px
+    }
+
+    #backToTop {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(14px);
+      transition: opacity 0.4s var(--ease-precision), transform 0.4s var(--ease-precision), visibility 0.4s
+    }
+
+    #backToTop.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0)
+    }
+
+    #mobileMenu {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.35s var(--ease-precision)
+    }
+
+    #mobileMenu.is-open {
+      display: flex;
+      opacity: 1
+    }
+
+    .mobile-link span:last-child {
+      transition: color 0.3s var(--ease-precision), transform 0.4s var(--ease-precision)
+    }
+
+    .mobile-link:hover span:last-child {
+      color: #ffd600;
+      transform: translateX(8px)
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid #ffd600;
+      outline-offset: 3px
+    }
+  </style>
+  <link rel="stylesheet" href="shared.css">
+  <noscript>
+    <style>
+      [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important
+      }
+
+      #mobileMenu {
+        display: none !important
+      }
+    </style>
+  </noscript>
+</head>
+
+<body class="bg-background text-on-background antialiased overflow-x-hidden">
+
+  <!-- Header -->
+  <header id="siteHeader"
+  class="fixed top-0 left-0 right-0 z-50 bg-transparent transition-all duration-300 py-8 md:py-10">
+        <nav class="grid-container flex justify-between items-center h-full px-6 md:px-12">
+            <a href="index.html#top" class="flex items-center" aria-label="L. Efraim — home">
+                <img loading="eager" alt="L. Efraim Ltd. Logo" class="logo-header object-contain brightness-0 invert"
+                    src="https://www.l-efraim.gnssweb.co.il/wp-content/uploads/2020/03/logo_press.png"
+                    style="max-width: 210px;">
+            </a>
+            <div class="hidden md:flex gap-7 items-center">
+                <a class="nav-link label-caps text-white/70 hover:text-[#f1a20e] transition-colors text-xs uppercase tracking-wider" href="projects.html" data-i18n="nav.projects">Projects</a>
+                <a class="nav-link label-caps text-white/70 hover:text-[#f1a20e] transition-colors text-xs uppercase tracking-wider" href="capabilities.html" data-i18n="nav.capabilities">Capabilities</a>
+                <a class="nav-link label-caps text-white/70 hover:text-[#f1a20e] transition-colors text-xs uppercase tracking-wider" href="platforms.html" data-i18n="nav.platforms">Platforms</a>
+                <a class="nav-link label-caps text-white/70 hover:text-[#f1a20e] transition-colors text-xs uppercase tracking-wider" href="parametric.html" data-i18n="nav.parametric">Parametric</a>
+                <a class="nav-link label-caps text-white/70 hover:text-[#f1a20e] transition-colors text-xs uppercase tracking-wider" href="insights.html" data-i18n="nav.insights">Insights</a>
+                <a class="nav-link label-caps text-white/70 hover:text-[#f1a20e] transition-colors text-xs uppercase tracking-wider" href="technical-details.html" data-i18n="nav.standards">Standards</a>
+                <a class="nav-link label-caps text-white/70 hover:text-[#f1a20e] transition-colors text-xs uppercase tracking-wider" href="about.html" data-i18n="nav.about">About</a>
+                <a class="nav-link label-caps text-white/70 hover:text-[#f1a20e] transition-colors text-xs uppercase tracking-wider" href="contact.html" data-i18n="nav.contact">Contact</a>
+                <div class="flex gap-2 items-center ml-2">
+                    <button class="label-caps text-[#FFA800] bg-transparent border-0 p-0 cursor-pointer text-xs font-bold"
+                        id="langEN" onclick="window.efraim?.setLocale?.('en')"
+                        aria-label="Switch to English">EN</button>
+                    <span class="w-px h-2 bg-white/20"></span>
+                    <button class="label-caps text-white/40 hover:text-white transition-colors bg-transparent border-0 p-0 cursor-pointer text-xs"
+                        id="langHE" onclick="window.efraim?.setLocale?.('he')" aria-label="עבור לעברית">עב</button>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <a class="hidden sm:inline-flex label-caps bg-[#f1a20e] text-black font-bold text-[11px] tracking-wider uppercase px-5 py-2.5 rounded-md hover:bg-white transition-all magnetic"
+                    href="contact.html" data-i18n="btn.start-project">
+                    Start a project <span
+                    class="material-symbols-outlined text-base text-black">arrow_forward</span></a>
+                <button id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"
+                    class="md:hidden w-10 h-10 flex items-center justify-center border border-white/15 text-[#f1a20e] hover:bg-[#f1a20e] hover:text-black transition-all rounded-md">
+                    <span id="menuIcon" class="material-symbols-outlined">menu</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="fixed inset-0 z-40 bg-[#031F35]/98 backdrop-blur-xl flex-col md:hidden">
+    <div class="grid-container pt-28 pb-12 flex flex-col flex-grow">
+      <a class="mobile-link group flex items-baseline gap-5 py-5 border-b border-white/10" href="projects.html"><span
+          class="font-mono text-xs text-industrial-yellow">01</span><span
+          class="text-3xl font-headline uppercase tracking-tight text-white"
+          data-i18n="nav.projects">Projects</span></a>
+      <a class="mobile-link group flex items-baseline gap-5 py-5 border-b border-white/10"
+        href="capabilities.html"><span class="font-mono text-xs text-industrial-yellow">02</span><span
+          class="text-3xl font-headline uppercase tracking-tight text-white"
+          data-i18n="nav.capabilities">Capabilities</span></a>
+      <a class="mobile-link group flex items-baseline gap-5 py-5 border-b border-white/10" href="platforms.html"><span
+          class="font-mono text-xs text-industrial-yellow">03</span><span
+          class="text-3xl font-headline uppercase tracking-tight text-white"
+          data-i18n="nav.platforms">Platforms</span></a>
+      <a class="mobile-link group flex items-baseline gap-5 py-5 border-b border-white/10" href="parametric.html"><span
+          class="font-mono text-xs text-industrial-yellow">04</span><span
+          class="text-3xl font-headline uppercase tracking-tight text-white"
+          data-i18n="nav.parametric">Parametric</span></a>
+      <a class="mobile-link group flex items-baseline gap-5 py-5 border-b border-white/10" href="insights.html"><span
+          class="font-mono text-xs text-industrial-yellow">06</span><span
+          class="text-3xl font-headline uppercase tracking-tight text-white"
+          data-i18n="nav.insights">Insights</span></a>
+      <a class="mobile-link group flex items-baseline gap-5 py-5 border-b border-white/10"
+        href="technical-details.html"><span class="font-mono text-xs text-industrial-yellow">07</span><span
+          class="text-3xl font-headline uppercase tracking-tight text-white"
+          data-i18n="nav.standards">Standards</span></a>
+      <a class="mobile-link group flex items-baseline gap-5 py-5 border-b border-white/10" href="about.html"><span
+          class="font-mono text-xs text-industrial-yellow">05</span><span
+          class="text-3xl font-headline uppercase tracking-tight text-white" data-i18n="nav.about">About</span></a>
+      <a class="mobile-link group flex items-baseline gap-5 py-5 border-b border-white/10" href="contact.html"><span
+          class="font-mono text-xs text-industrial-yellow">06</span><span
+          class="text-3xl font-headline uppercase tracking-tight text-white" data-i18n="nav.contact">Contact</span></a>
+      <div class="mt-auto pt-10 flex flex-col gap-6">
+        <a class="inline-block text-center bg-industrial-yellow text-black btn-sm label-caps hover:bg-white transition-all uppercase"
+          href="contact.html" data-i18n="btn.start-project">Start a project →</a>
+        <div class="flex items-center justify-between">
+          <div class="flex gap-3 items-center"><button
+              class="label-caps text-industrial-yellow bg-transparent border-0 p-0 cursor-pointer" id="langEN"
+              onclick="window.efraim?.setLocale?.('en')" aria-label="Switch to English">EN</button><span
+              class="w-px h-3 bg-white/20"></span><button
+              class="label-caps text-white/40 hover:text-white transition-colors bg-transparent border-0 p-0 cursor-pointer"
+              id="langHE" onclick="window.efraim?.setLocale?.('he')" aria-label="עבור לעברית">עב</button></div>
+          <a href="mailto:lior@design-le.co.il"
+            class="label-caps text-white/40 hover:text-industrial-yellow transition-colors">lior@design-le.co.il</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero -->
+    <section class="relative bg-black pt-14 overflow-hidden">
+      <div class="absolute inset-0">
+        <img loading="lazy"
+          src="https://lh3.googleusercontent.com/aida/AP1WRLtL7a3pTQ4sleGxThuYRGE2nf8Bc5eGz0df0Itln2hbRsn9jJUtOBX9yzVboXNK6UnnKNTlOf_NgJc9jfP-_Amm6YyMa_1deM6lxk0PhShGMVTullKo0LyrGikaPD2wpdf2m54W1PehlCMdsnnj8rkpqmrP8O7sogovFcZjq3alHbf4o7eDbBjKyyf7wLV5iju4fdkZDnwzYHb154dAmMGpWYFQZ1cPSRmptSm9QWLa0j2KPG2nwqJEXaY"
+          alt="" class="w-full h-full object-cover opacity-20 saturate-[1.05]">
+          <div class="absolute inset-0 bg-gradient-to-b from-[rgba(3,31,53,0.5)] via-[rgba(3,31,53,0.5)] to-[rgba(3,31,53,0.5)]"></div>
+      </div>
+      <div class="relative z-10 grid-container py-24 md:py-32">
+        <div data-reveal data-reveal-on-load style="--reveal-delay:0.1s" class="label-caps text-industrial-yellow mb-5">
+          Engineering, Productized</div>
+        <h1 data-reveal data-reveal-on-load style="--reveal-delay:0.2s"
+          class="text-5xl md:text-7xl text-white font-headline font-bold tracking-tighter leading-none mb-6 max-w-3xl">
+          In-house platforms<br><span class="text-industrial-yellow">built from real work.</span></h1>
+        <p data-reveal data-reveal-on-load style="--reveal-delay:0.35s"
+          class="text-on-surface-variant text-base md:text-lg leading-relaxed max-w-xl">Two digital platforms born from
+          thirty years of façade engineering — extending our precision to every project we touch.</p>
+        <div data-reveal data-reveal-on-load style="--reveal-delay:0.5s" class="flex flex-wrap gap-4 mt-8">
+          <a href="#panelx"
+            class="label-caps text-white/70 hover:text-industrial-yellow transition-colors flex items-center gap-1.5 border border-white/15 hover:border-industrial-yellow/40 px-4 py-2">PanelX
+            <span class="material-symbols-outlined text-xs">arrow_downward</span></a>
+          <a href="#flatforge"
+            class="label-caps text-white/70 hover:text-industrial-yellow transition-colors flex items-center gap-1.5 border border-white/15 hover:border-industrial-yellow/40 px-4 py-2">FlatForge
+            <span class="material-symbols-outlined text-xs">arrow_downward</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PanelX -->
+    <div class="section-sep-blue"></div>
+    <section id="panelx" class="bg-[#04121D] py-24">
+      <div class="grid-container">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center mb-20">
+          <div class="md:col-span-6">
+            <div data-reveal="scale"
+              class="relative p-2 md:p-8 bg-surface-container overflow-hidden border border-white/5">
+              <img loading="lazy" alt="PanelX Platform Mockup" class="w-full h-auto shadow-xl"
+                src="https://lh3.googleusercontent.com/aida/AP1WRLtL7a3pTQ4sleGxThuYRGE2nf8Bc5eGz0df0Itln2hbRsn9jJUtOBX9yzVboXNK6UnnKNTlOf_NgJc9jfP-_Amm6YyMa_1deM6lxk0PhShGMVTullKo0LyrGikaPD2wpdf2m54W1PehlCMdsnnj8rkpqmrP8O7sogovFcZjq3alHbf4o7eDbBjKyyf7wLV5iju4fdkZDnwzYHb154dAmMGpWYFQZ1cPSRmptSm9QWLa0j2KPG2nwqJEXaY">
+            </div>
+          </div>
+          <div class="md:col-span-6">
+            <div data-reveal class="label-caps text-industrial-yellow mb-3">Browser-based façade panel management</div>
+            <h2 data-reveal style="--reveal-delay:0.1s"
+              class="text-3xl md:text-4xl text-white font-headline font-bold mb-4">PanelX</h2>
+            <p data-reveal style="--reveal-delay:0.2s" class="text-on-surface-variant text-sm leading-relaxed mb-6">A
+              high-fidelity management platform designed for building façades. Track every panel from the factory floor
+              to final install with real-time data and DWG integration. Developed in-house at L. Efraim and
+              battle-tested on our most complex projects.</p>
+            <ul class="space-y-3 mb-8">
+              <li data-reveal style="--reveal-delay:0.3s" class="flex items-start gap-2 text-sm text-white/70"><span
+                  class="material-symbols-outlined text-industrial-yellow text-sm mt-0.5">check_circle</span>Real-time
+                fabrication tracking — every panel, every stage</li>
+              <li data-reveal style="--reveal-delay:0.35s" class="flex items-start gap-2 text-sm text-white/70"><span
+                  class="material-symbols-outlined text-industrial-yellow text-sm mt-0.5">check_circle</span>Automated
+                dimension tables from 3D model data</li>
+              <li data-reveal style="--reveal-delay:0.4s" class="flex items-start gap-2 text-sm text-white/70"><span
+                  class="material-symbols-outlined text-industrial-yellow text-sm mt-0.5">check_circle</span>DWG/DXF
+                integration with factory systems</li>
+              <li data-reveal style="--reveal-delay:0.45s" class="flex items-start gap-2 text-sm text-white/70"><span
+                  class="material-symbols-outlined text-industrial-yellow text-sm mt-0.5">check_circle</span>Browser-based
+                — no installation required</li>
+              <li data-reveal style="--reveal-delay:0.5s" class="flex items-start gap-2 text-sm text-white/70"><span
+                  class="material-symbols-outlined text-industrial-yellow text-sm mt-0.5">check_circle</span>Live
+                dashboard for project managers and contractors</li>
+            </ul>
+            <a data-reveal style="--reveal-delay:0.55s" href="contact.html"
+              class="label-caps flex items-center gap-2 text-industrial-yellow hover:text-white transition-colors">Enquire
+              about PanelX <span class="material-symbols-outlined text-xs">arrow_forward</span></a>
+          </div>
+        </div>
+        <!-- PanelX features grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-white/10 border border-white/10">
+          <div data-reveal class="bg-black p-6">
+            <div class="label-caps text-industrial-yellow mb-3">Panel Tracking</div>
+            <p class="text-on-surface-variant text-sm leading-relaxed">Every panel tracked from fabrication sign-off
+              through delivery and installation. Status dashboards update in real-time — no spreadsheets, no data-lag.
+            </p>
+          </div>
+          <div data-reveal style="--reveal-delay:0.1s" class="bg-black p-6">
+            <div class="label-caps text-industrial-yellow mb-3">DWG Integration</div>
+            <p class="text-on-surface-variant text-sm leading-relaxed">Dimension data flows directly from the 3D model
+              to PanelX's automated tables — eliminating manual data entry and the transcription errors that cost time
+              on site.</p>
+          </div>
+          <div data-reveal style="--reveal-delay:0.2s" class="bg-black p-6">
+            <div class="label-caps text-industrial-yellow mb-3">Multi-party Access</div>
+            <p class="text-on-surface-variant text-sm leading-relaxed">Architects, contractors, façade manufacturers and
+              site supervisors each see a tailored view of the same live data — reducing communication overhead
+              throughout delivery.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FlatForge -->
+    <div class="section-sep-blue"></div>
+    <section id="flatforge" class="bg-surface py-24">
+      <div class="grid-container">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center mb-20">
+          <div class="md:col-span-6 order-2 md:order-1">
+            <div data-reveal class="label-caps text-industrial-yellow mb-3">AI CAD automation — 3D to 2D</div>
+            <h2 data-reveal style="--reveal-delay:0.1s"
+              class="text-3xl md:text-4xl text-white font-headline font-bold mb-4">FlatForge</h2>
+            <p data-reveal style="--reveal-delay:0.2s" class="text-on-surface-variant text-sm leading-relaxed mb-6">
+              Transform complex 3D architectural models into production-ready flat patterns. FlatForge automates
+              rationalization — ensuring millimeter precision for CNC fabrication — and compresses the time between
+              design freeze and factory start by an order of magnitude.</p>
+            <ul class="space-y-3 mb-8">
+              <li data-reveal style="--reveal-delay:0.3s" class="flex items-start gap-2 text-sm text-white/70"><span
+                  class="material-symbols-outlined text-industrial-yellow text-sm mt-0.5">check_circle</span>AI-powered
+                pattern generation from any 3D geometry</li>
+              <li data-reveal style="--reveal-delay:0.35s" class="flex items-start gap-2 text-sm text-white/70"><span
+                  class="material-symbols-outlined text-industrial-yellow text-sm mt-0.5">check_circle</span>Fabrication-ready
+                DWG/DXF export at ±0.5mm</li>
+              <li data-reveal style="--reveal-delay:0.4s" class="flex items-start gap-2 text-sm text-white/70"><span
+                  class="material-symbols-outlined text-industrial-yellow text-sm mt-0.5">check_circle</span>Automated
+                fold-line detection for bent metal parts</li>
+              <li data-reveal style="--reveal-delay:0.45s" class="flex items-start gap-2 text-sm text-white/70"><span
+                  class="material-symbols-outlined text-industrial-yellow text-sm mt-0.5">check_circle</span>Direct CNC
+                machine compatibility</li>
+              <li data-reveal style="--reveal-delay:0.5s" class="flex items-start gap-2 text-sm text-white/70"><span
+                  class="material-symbols-outlined text-industrial-yellow text-sm mt-0.5">check_circle</span>Batch
+                processing for large panel families</li>
+            </ul>
+            <a data-reveal style="--reveal-delay:0.55s" href="contact.html"
+              class="label-caps flex items-center gap-2 text-industrial-yellow hover:text-white transition-colors">Enquire
+              about FlatForge <span class="material-symbols-outlined text-xs">arrow_forward</span></a>
+          </div>
+          <div class="md:col-span-6 order-1 md:order-2">
+            <div data-reveal="scale"
+              class="relative p-2 md:p-6 bg-surface-container overflow-hidden border border-white/5">
+              <img loading="lazy" alt="FlatForge Platform Mockup" class="w-full h-auto shadow-xl"
+                src="https://lh3.googleusercontent.com/aida/AP1WRLtcXmKHlfSAMA-YS2cVrQulHUvZYJa1z0sBcTXyHWgL6th_Fu6oeV0eqGKVZC5_lUVqEBtkiSyXsHBoQVyAL8g1zPbGHuDhp-NUb0iILRKzXIVhN0cfLJY7orFZ01x4QNSgKFzpv3jbzS5s2oNAIxwIygfcxuCtUISErntKb-NNYvAW2qR6LplrS3KdSmErFjELacVRYyglbBJ87F-Ma4vEMUUNHXGX1e5sgC7iWFhh46yNcKUVS8hr1FM">
+            </div>
+          </div>
+        </div>
+        <!-- FlatForge workflow -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-px bg-white/10 border border-white/10">
+          <div data-reveal class="bg-surface p-6 flex flex-col gap-3">
+            <div class="font-mono text-xs text-industrial-yellow">01</div>
+            <div class="label-caps text-white text-xs">3D Model In</div>
+            <p class="text-on-surface-variant text-xs leading-relaxed">Import any 3D surface or solid geometry — DWG,
+              Rhino, Revit or STEP</p>
+          </div>
+          <div data-reveal style="--reveal-delay:0.1s" class="bg-surface p-6 flex flex-col gap-3">
+            <div class="font-mono text-xs text-industrial-yellow">02</div>
+            <div class="label-caps text-white text-xs">AI Analysis</div>
+            <p class="text-on-surface-variant text-xs leading-relaxed">AI detects bend lines, grain directions and
+              material constraints automatically</p>
+          </div>
+          <div data-reveal style="--reveal-delay:0.2s" class="bg-surface p-6 flex flex-col gap-3">
+            <div class="font-mono text-xs text-industrial-yellow">03</div>
+            <div class="label-caps text-white text-xs">Pattern Generation</div>
+            <p class="text-on-surface-variant text-xs leading-relaxed">Flat patterns generated at ±0.5mm with full
+              material allowances applied</p>
+          </div>
+          <div data-reveal style="--reveal-delay:0.3s" class="bg-surface p-6 flex flex-col gap-3">
+            <div class="font-mono text-xs text-industrial-yellow">04</div>
+            <div class="label-caps text-white text-xs">Factory Export</div>
+            <p class="text-on-surface-variant text-xs leading-relaxed">CNC-ready DXF files exported, batched and named
+              to your shop's workflow</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why in-house -->
+    <div class="divider"></div>
+    <section class="bg-background py-24">
+      <div class="grid-container">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-16">
+          <div class="lg:col-span-5">
+            <div data-reveal class="label-caps text-industrial-yellow mb-4">The In-House Advantage</div>
+            <h2 data-reveal style="--reveal-delay:0.1s"
+              class="text-3xl md:text-4xl text-white font-headline font-semibold leading-[1.05]">Why we built our own
+              tools.</h2>
+          </div>
+          <div class="lg:col-span-7 flex items-end">
+            <p data-reveal style="--reveal-delay:0.2s"
+              class="text-on-surface-variant text-base leading-relaxed max-w-xl">Commercial tools stop at the boundary
+              of what every engineer needs. Our tools start where the hardest façade problems begin — they were built to
+              solve specific engineering challenges we encountered on real projects, and they remain sharper than
+              anything off the shelf.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div data-reveal class="border border-white/10 p-8 flex flex-col gap-4">
+            <div class="font-mono text-xs text-industrial-yellow">Beyond the shelf</div>
+            <p class="text-on-surface-variant text-sm leading-relaxed">No commercial CAD or BIM package handles the
+              precision requirements of complex façade fabrication documentation the way our tools do. The gap between
+              design tool and factory floor is where projects fail — our platforms close it.</p>
+          </div>
+          <div data-reveal style="--reveal-delay:0.1s" class="border border-white/10 p-8 flex flex-col gap-4">
+            <div class="font-mono text-xs text-industrial-yellow">Proven on real projects</div>
+            <p class="text-on-surface-variant text-sm leading-relaxed">Both PanelX and FlatForge have been refined over
+              hundreds of thousands of square metres of engineered façade. Every feature was requested by the factory
+              floor, not invented in a lab. That makes them both robust and practically focused.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <div class="divider"></div>
+    <section class="bg-black py-24">
+      <div class="grid-container text-center">
+        <div data-reveal class="label-caps text-industrial-yellow mb-6">Get Access</div>
+        <h2 data-reveal style="--reveal-delay:0.1s"
+          class="text-4xl md:text-5xl text-white font-headline font-bold tracking-tighter mb-6 max-w-2xl mx-auto">
+          Interested in our platforms?</h2>
+        <p data-reveal style="--reveal-delay:0.2s"
+          class="text-on-surface-variant text-base leading-relaxed max-w-xl mx-auto mb-10">PanelX and FlatForge are
+          available to project teams working with L. Efraim. Contact us to discuss how they can accelerate your next
+          façade project.</p>
+        <a data-reveal style="--reveal-delay:0.3s" href="contact.html"
+          class="inline-flex items-center gap-2 bg-industrial-yellow text-black label-caps2 hover:bg-white transition-all magnetic btn-cta">Start
+          a Project →</a>
+      </div>
+    </section>
+    <section class="relative min-h-screen font-sans w-full bg-cover bg-center bg-no-repeat px-4 py-16 flex flex-col justify-between items-center" 
+         style="background-image: url('top-bg.webp');">
+  
+  <div class="absolute inset-0 bg-[#031F3599] z-0"></div>
+
+  <div class="hidden md:block h-1"></div>
+
+  <div class="relative z-10 w-full max-w-3xl bg-[#031F35] backdrop-blur-sm rounded-md p-8 md:p-12 border border-white/5 shadow-2xl my-auto">
+    <div class="flex flex-col items-center text-center max-w-2xl mx-auto">
+      
+      <span class="text-[10px] md:text-[10px] tracking-[0.25em] uppercase text-[#E5A91A] mb-6 " style="--reveal-delay:0.2s">
+        Start a Project
+      </span>
+
+      <h3 class="text-white text-[20px] md:text-2xl font-normal tracking-wide mb-1">
+        Ready to start a project
+      </h3>
+      <h2 class="text-white text-5xl md:text-5xl lg:text-5xl font-normal tracking-tight mb-8">
+        Let's Talk.
+      </h2>
+
+      <p style="--reveal-delay:0.1s" class="text-[#8C8674] text-[16px] md:text-[16px] font-normal leading-relaxed max-w-xl mb-10 font-light">
+        Whether you're an architect with a complex façade brief, a developer needing production-oriented Designing, or a contractor looking for a technical partner — we'd like to hear about your project.
+      </p>
+
+      <form class="w-full flex items-stretch border-2 border-[#1D364A] p-0.5 rounded-sm mb-12" aria-label="Newsletter signup">
+        <label for="newsletter-email" class="sr-only">Email address</label>
+        <input
+        id="newsletter-email"
+        type="email"
+        placeholder="ENTER YOUR EMAIL"
+        class="w-full bg-[#1D364A] px-4 py-4 text-white placeholder-gray-500 text-xs tracking-widest font-mono uppercase
+               border-0 outline-none focus:outline-none focus:ring-0 focus:border-transparent"
+      />
+        <button 
+          type="submit"
+          class="bg-[#F3A913] text-black font-medium text-xs md:text-sm tracking-widest uppercase px-6 md:px-10 transition-colors duration-200 hover:bg-white whitespace-nowrap"
+        >
+          Subscribe
+        </button>
+      </form>
+
+      <div class="w-full border-t border-gray-800/60 mb-6"></div>
+
+      <a href="#" class="w-full flex items-center justify-between text-gray-300 group hover:text-white transition-colors duration-200 py-2">
+        <span class="text-base md:text-[20px] font-500 tracking-wide">Call for a Assistance</span>
+        <svg class="w-5 h-5 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10" />
+        </svg>
+      </a>
+
+    </div>
+  </div>
+
+  <div class="relative z-10 w-full max-w-6xl flex flex-col md:flex-row justify-center items-center gap-6 md:gap-12 text-gray-400 text-[11px] tracking-wider pt-8 mt-8 font-mono">
+    
+    <div class="flex items-center gap-2">
+      <svg class="w-3.5 h-3.5 text-[#F3A913]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+      </svg>
+      <a href="tel:0772116566" class="text-white text-[12px]">077-2116566</a>
+      <span class="text-gray-700">|</span>
+      <a href="tel:0505782050" class="text-white text-[12px]">050-5782050</a>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <svg class="w-3.5 h-3.5 text-[#F3A913]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+      </svg>
+      <a href="mailto:lior@design-le.co.il" class=" text-[12px] text-white transition-colors lowercase">lior@design-le.co.il</a>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <svg class="w-3.5 h-3.5 text-[#F3A913]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+      </svg>
+      <span class="text-white text-[12px]">19 Sakharov St., Rishon LeZion, Israel</span>
+    </div>
+
+  </div>
+</section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer relative w-full h-screen bg-[#031F35] text-[#555555] font-sans px-6 pb-4 md:px-10 flex flex-col justify-end overflow-hidden selection:bg-zinc-800 selection:text-white">
+  
+    <div class="absolute inset-0 z-0 flex items-center justify-center p-4 md:p-12">
+      <button onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <img 
+          src="logo_press.png" 
+          alt="L. EFRAIM LTD Logo Background" 
+          class="w-full h-full max-w-[67.5vw] max-h-[56.25vh] object-contain object-center pointer-events-none select-none"
+        />
+      </button>
+    </div>
+  
+    <div class="absolute inset-0 z-10 bg-[#031F3570] pointer-events-none"></div>
+  
+    <div class="relative z-20 w-full max-w-[1800px] mx-auto flex flex-col space-y-4 md:space-y-0 md:flex-row md:justify-between md:items-center text-[10px] tracking-[0.2em] font-medium uppercase pb-2 border-t border-zinc-900/30 pt-4">
+      
+      <div class="text-center text-[10px] md:text-left order-2 md:order-1 text-[#354C5D]">
+        &copy; 2026 L. EFRAIM LTD. ALL RIGHTS RESERVED
+      </div>
+  
+      <div class="text-center text-[10px] md:text-right order-3 text-[#3A5061] tracking-[0.15em]">
+        Designed by <span class="text-[#3A5061]">efraim</span>
+      </div>
+  
+    </div>
+  </footer>
+
+  <button id="backToTop" aria-label="Back to top"
+    class="fixed bottom-6 right-6 z-50 w-14 h-14 flex items-center justify-center group">
+    <svg class="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 56 56" aria-hidden="true">
+      <circle cx="28" cy="28" r="25" fill="#031F35" stroke="rgba(255,214,0,0.18)" stroke-width="2" />
+      <circle id="ringProgress" cx="28" cy="28" r="25" fill="none" stroke="#F1A20E" stroke-width="2"
+        stroke-linecap="round" stroke-dasharray="157" stroke-dashoffset="157" />
+    </svg>
+    <span
+      class="material-symbols-outlined text-[#F1A20E] relative z-10 group-hover:-translate-y-0.5 transition-transform">arrow_upward</span>
+  </button>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const header = document.querySelector('header');
+      const onHeaderScroll = () => { if (window.scrollY > 20) {
+        header.classList.add('bg-[#031F35]');
+    header.classList.remove('bg-transparent', 'py-8', 'md:py-10');
+    header.classList.add('py-4');
+      } else {
+        header.classList.remove('bg-[#031F35]', 'py-4');
+    header.classList.add('bg-transparent', 'py-8', 'md:py-10');
+      } };
+      const revealEls = document.querySelectorAll('[data-reveal]');
+      if (prefersReduced) { revealEls.forEach(el => el.classList.add('is-visible')) }
+      else { document.querySelectorAll('[data-reveal-on-load]').forEach(el => requestAnimationFrame(() => el.classList.add('is-visible'))); const io = new IntersectionObserver((entries, obs) => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); obs.unobserve(e.target) } }) }, { threshold: 0.12 }); revealEls.forEach(el => { if (!el.hasAttribute('data-reveal-on-load')) io.observe(el) }) }
+      if (window.matchMedia('(pointer:fine)').matches && !prefersReduced) { document.querySelectorAll('.magnetic').forEach(btn => { btn.addEventListener('mousemove', e => { const r = btn.getBoundingClientRect(); btn.style.transform = `translate(${(e.clientX - (r.left + r.width / 2)) * .35}px,${(e.clientY - (r.top + r.height / 2)) * .35}px)` }); btn.addEventListener('mouseleave', () => btn.style.transform = 'translate(0,0)') }) }
+      const menuToggle = document.getElementById('menuToggle'), mobileMenu = document.getElementById('mobileMenu'), menuIcon = document.getElementById('menuIcon');
+      const setMenu = open => { if (!mobileMenu) return; mobileMenu.classList.toggle('is-open', open); if (menuIcon) menuIcon.textContent = open ? 'close' : 'menu'; if (menuToggle) menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false'); document.body.style.overflow = open ? 'hidden' : '' };
+      if (menuToggle) menuToggle.addEventListener('click', () => setMenu(!mobileMenu.classList.contains('is-open')));
+      if (mobileMenu) mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+      window.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false) });
+      const backToTop = document.getElementById('backToTop'), ring = document.getElementById('ringProgress');
+      const updateScrollUI = () => { const st = window.scrollY, docH = document.documentElement.scrollHeight - window.innerHeight, p = docH > 0 ? Math.min(st / docH, 1) : 0; if (ring) ring.style.strokeDashoffset = (157 * (1 - p)).toFixed(1); if (backToTop) backToTop.classList.toggle('is-visible', st > 600) };
+      if (backToTop) backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      window.addEventListener('scroll', () => { onHeaderScroll(); updateScrollUI() }, { passive: true });
+      onHeaderScroll(); updateScrollUI();
+    });
+  </script>
+  <script src="i18n.js" defer></script>
+  <script src="shared.js" defer></script>
+</body>
+
+</html>

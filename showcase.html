@@ -1,0 +1,946 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L. Efraim Ltd. — Site Preview</title>
+  <meta name="description" content="A first look at the new L. Efraim Ltd. website — specialist façade engineering since 1994.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Space+Grotesk:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            "yellow": "#ffd600",
+            "surface": "#354C5D",
+            "surface-lo": "#1b1c1c"
+          },
+          fontFamily: {
+            "head": ["Space Grotesk", "sans-serif"],
+            "body": ["Inter", "sans-serif"],
+            "mono": ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --y: #ffd600;
+      --bg: #000;
+      --surface: #131313;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-snap-type: y mandatory; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: #e5e2e1;
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ── Section snap ── */
+    .snap-section {
+      scroll-snap-align: start;
+      min-height: 100vh;
+    }
+
+    /* ── Intro panel ── */
+    #intro {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      background: #000;
+    }
+
+    #intro::before {
+      content: "L. EFRAIM";
+      position: absolute;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: clamp(80px, 18vw, 220px);
+      letter-spacing: -0.06em;
+      color: rgba(255, 214, 0, 0.04);
+      white-space: nowrap;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Grid overlay */
+    #intro::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,214,0,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,214,0,0.04) 1px, transparent 1px);
+      background-size: 72px 72px;
+      pointer-events: none;
+    }
+
+    /* ── Page cards ── */
+    .page-section {
+      scroll-snap-align: start;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 80px 0;
+    }
+
+    .page-section:nth-child(odd) { background: var(--bg); }
+    .page-section:nth-child(even) { background: var(--surface); }
+
+    /* ── Browser mockup ── */
+    .browser {
+      background: #1a1a1a;
+      border: 1px solid rgba(255, 214, 0, 0.18);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,214,0,0.06);
+      transform: translate3d(0, 0, 0);
+    }
+
+    .browser-bar {
+      background: #111;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .browser-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+    }
+
+    .browser-url {
+      flex: 1;
+      margin: 0 10px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 4px;
+      padding: 4px 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: rgba(255,255,255,0.35);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .browser-content {
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ── Page number ── */
+    .page-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: rgba(255, 214, 0, 0.5);
+      letter-spacing: 0.15em;
+    }
+
+    /* ── Reveal ── */
+    [data-sc-reveal] {
+      opacity: 0;
+      transform: translate3d(0, 32px, 0);
+      transition: opacity 1.0s var(--ease), transform 1.2s var(--ease);
+      transition-delay: var(--sc-delay, 0s);
+    }
+    [data-sc-reveal].visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+    [data-sc-reveal="left"] {
+      transform: translate3d(-40px, 0, 0);
+    }
+    [data-sc-reveal="left"].visible {
+      transform: translate3d(0, 0, 0);
+    }
+    [data-sc-reveal="right"] {
+      transform: translate3d(40px, 0, 0);
+    }
+    [data-sc-reveal="right"].visible {
+      transform: translate3d(0, 0, 0);
+    }
+    [data-sc-reveal="scale"] {
+      transform: translate3d(0, 20px, 0) scale(0.96);
+    }
+    [data-sc-reveal="scale"].visible {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    /* ── Scroll indicator ── */
+    #scrollTrack {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 100%;
+      background: rgba(255,214,0,0.08);
+      z-index: 100;
+    }
+    #scrollFill {
+      width: 100%;
+      background: var(--y);
+      height: 0%;
+      transition: height 0.1s linear;
+    }
+
+    /* ── Page mini mockup art ── */
+    .mock-hero {
+      width: 100%;
+      aspect-ratio: 16 / 6;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+      display: flex;
+      align-items: flex-end;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .mock-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 50%, rgba(255,214,0,0.06) 0%, transparent 70%);
+    }
+    .mock-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255,214,0,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,214,0,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .mock-nav-bar {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 28px;
+      background: rgba(0,0,0,0.85);
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      gap: 20px;
+    }
+    .mock-nav-dot { width: 18px; height: 4px; background: rgba(255,214,0,0.6); }
+    .mock-nav-item { width: 32px; height: 4px; background: rgba(255,255,255,0.15); border-radius: 2px; }
+
+    /* Caption arrows */
+    .caption-arrow {
+      display: inline-block;
+      animation: arrowBounce 2s var(--ease) infinite;
+      color: var(--y);
+    }
+    @keyframes arrowBounce {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(5px); }
+    }
+
+    /* Section connector line */
+    .connector {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, rgba(255,214,0,0.4), transparent);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      [data-sc-reveal] { opacity: 1 !important; transform: none !important; }
+      * { animation: none !important; transition-duration: 0.001ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Scroll progress bar -->
+  <div id="scrollTrack"><div id="scrollFill"></div></div>
+
+  <!-- ═══════════════════════════════════════
+       INTRO — Brand statement
+  ════════════════════════════════════════ -->
+  <section id="intro" class="snap-section relative flex flex-col items-center justify-center text-center px-6">
+    <div class="relative z-10 max-w-3xl mx-auto">
+      <!-- Logo wordmark -->
+      <div data-sc-reveal style="--sc-delay:0.1s" class="mb-10 flex justify-center">
+        <img src="https://www.l-efraim.gnssweb.co.il/wp-content/uploads/2020/03/logo_press.png"
+             alt="L. Efraim Ltd."
+             loading="eager"
+             class="h-16 w-auto object-contain brightness-0 invert opacity-90"
+             style="max-width: 280px;">
+      </div>
+
+      <!-- Headline -->
+      <h1 data-sc-reveal style="--sc-delay:0.25s"
+          class="font-head font-bold text-white leading-[1.02] tracking-tight mb-6"
+          style="font-size: clamp(2.2rem, 5vw, 4rem); letter-spacing: -0.04em;">
+        Precision-engineered.<br>
+        <span style="color: var(--y);">Production-ready.</span>
+      </h1>
+
+      <!-- Subline -->
+      <p data-sc-reveal style="--sc-delay:0.4s"
+         class="text-base leading-relaxed mb-12 max-w-xl mx-auto"
+         style="color: rgba(208,198,171,0.8);">
+        A new digital presence for L. Efraim Ltd. — Israel's specialist façade engineering office since 1994.
+        Here is a guided tour of the seven-page site built for your review.
+      </p>
+
+      <!-- Stats row -->
+      <div data-sc-reveal style="--sc-delay:0.55s"
+           class="flex flex-wrap justify-center gap-8 mb-14">
+        <div class="text-center">
+          <div class="font-head font-bold text-white" style="font-size:2rem; letter-spacing:-0.04em;">7</div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.14em; color:rgba(208,198,171,0.6); text-transform:uppercase;">Pages</div>
+        </div>
+        <div style="width:1px; background:rgba(255,214,0,0.2);"></div>
+        <div class="text-center">
+          <div class="font-head font-bold" style="font-size:2rem; letter-spacing:-0.04em; color: var(--y);">1</div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.14em; color:rgba(208,198,171,0.6); text-transform:uppercase;">Design System</div>
+        </div>
+        <div style="width:1px; background:rgba(255,214,0,0.2);"></div>
+        <div class="text-center">
+          <div class="font-head font-bold text-white" style="font-size:2rem; letter-spacing:-0.04em;">30+</div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.14em; color:rgba(208,198,171,0.6); text-transform:uppercase;">Years Honoured</div>
+        </div>
+      </div>
+
+      <!-- Scroll cue -->
+      <div data-sc-reveal style="--sc-delay:0.7s"
+           class="flex flex-col items-center gap-2">
+        <span style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.14em; color:rgba(255,214,0,0.5); text-transform:uppercase;">Scroll to explore</span>
+        <span style="color:var(--y); font-size:24px; animation: cueBounce 2s ease infinite;">↓</span>
+      </div>
+    </div>
+
+    <!-- Corner labels -->
+    <div style="position:absolute; bottom:28px; left:40px; font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:0.15em; color:rgba(255,214,0,0.3); text-transform:uppercase;">CLIENT PREVIEW — 2026</div>
+    <div style="position:absolute; bottom:28px; right:40px; font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:0.15em; color:rgba(255,214,0,0.3); text-transform:uppercase;">Confidential</div>
+    <div class="connector"></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       PAGE 01 — Home
+  ════════════════════════════════════════ -->
+  <section class="page-section snap-section" id="page-home">
+    <div class="w-full max-w-6xl mx-auto px-6 md:px-16">
+      <div class="grid md:grid-cols-2 gap-12 md:gap-20 items-center">
+
+        <!-- Left: annotation -->
+        <div data-sc-reveal="left">
+          <div class="page-num mb-4">01 / 07</div>
+          <h2 class="font-head font-bold text-white mb-4"
+              style="font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing:-0.04em; line-height:1.05;">
+            Home
+          </h2>
+          <p style="color: var(--y); font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:16px;">
+            First impression & authority
+          </p>
+          <p style="color: rgba(208,198,171,0.75); font-size:15px; line-height:1.65; margin-bottom:28px;">
+            Opens with a full-screen hero slider across four projects — establishing immediate visual authority. Authority stats, services preview, featured projects, parametric showcase, platforms, and a direct "Start a Project" CTA.
+          </p>
+          <ul style="list-style:none; padding:0; margin:0 0 32px 0; display:flex; flex-direction:column; gap:8px;">
+            <li style="display:flex; align-items:center; gap:10px; font-size:13px; color:rgba(229,226,225,0.6);">
+              <span style="color:var(--y);">—</span> Full-screen hero slider with Ken Burns
+            </li>
+            <li style="display:flex; align-items:center; gap:10px; font-size:13px; color:rgba(229,226,225,0.6);">
+              <span style="color:var(--y);">—</span> Authority metrics (250,000+ m² · 120+ projects)
+            </li>
+            <li style="display:flex; align-items:center; gap:10px; font-size:13px; color:rgba(229,226,225,0.6);">
+              <span style="color:var(--y);">—</span> Parametric & platforms showcase
+            </li>
+            <li style="display:flex; align-items:center; gap:10px; font-size:13px; color:rgba(229,226,225,0.6);">
+              <span style="color:var(--y);">—</span> Contact CTA with direct phone & email
+            </li>
+          </ul>
+          <a href="index.html"
+             style="display:inline-flex; align-items:center; gap:8px; background:var(--y); color:#000; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.15em; text-transform:uppercase; padding:13px 28px; text-decoration:none; transition:background 0.3s ease;">
+            View page <span class="caption-arrow">→</span>
+          </a>
+        </div>
+
+        <!-- Right: browser mockup -->
+        <div data-sc-reveal="scale" style="--sc-delay:0.15s">
+          <div class="browser">
+            <div class="browser-bar">
+              <div class="browser-dot"></div>
+              <div class="browser-dot"></div>
+              <div class="browser-dot"></div>
+              <div class="browser-url">efraim.conxorbit.com/</div>
+            </div>
+            <div class="browser-content">
+              <!-- Mockup art: homepage -->
+              <div class="mock-hero">
+                <div class="mock-nav-bar">
+                  <div class="mock-nav-dot"></div>
+                  <div class="mock-nav-item"></div>
+                  <div class="mock-nav-item"></div>
+                  <div class="mock-nav-item"></div>
+                  <div class="mock-nav-item"></div>
+                </div>
+                <div style="position:relative; z-index:2; text-align:left;">
+                  <div style="font-family:'JetBrains Mono',monospace; font-size:8px; color:rgba(255,214,0,0.6); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:8px;">Est. 1994 · Rishon LeZion</div>
+                  <div style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(18px,3vw,28px); color:#fff; line-height:1.1; letter-spacing:-0.04em;">Façade engineering for<br><span style="color:var(--y);">complex envelopes.</span></div>
+                </div>
+              </div>
+              <!-- Stats strip -->
+              <div style="background:#131313; display:flex; padding:14px 20px; gap:0; border-top:1px solid rgba(255,214,0,0.1);">
+                <div style="flex:1; text-align:center; border-right:1px solid rgba(255,255,255,0.06); padding:8px 4px;">
+                  <div style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:16px; color:#fff; letter-spacing:-0.04em;">250k+</div>
+                  <div style="font-family:'JetBrains Mono',monospace; font-size:7px; color:rgba(208,198,171,0.6); letter-spacing:0.12em; text-transform:uppercase; margin-top:3px;">m² Engineered</div>
+                </div>
+                <div style="flex:1; text-align:center; border-right:1px solid rgba(255,255,255,0.06); padding:8px 4px;">
+                  <div style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:16px; color:#fff; letter-spacing:-0.04em;">120+</div>
+                  <div style="font-family:'JetBrains Mono',monospace; font-size:7px; color:rgba(208,198,171,0.6); letter-spacing:0.12em; text-transform:uppercase; margin-top:3px;">Projects</div>
+                </div>
+                <div style="flex:1; text-align:center; border-right:1px solid rgba(255,255,255,0.06); padding:8px 4px;">
+                  <div style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:16px; color:#ffd600; letter-spacing:-0.04em;">30+</div>
+                  <div style="font-family:'JetBrains Mono',monospace; font-size:7px; color:rgba(208,198,171,0.6); letter-spacing:0.12em; text-transform:uppercase; margin-top:3px;">Years</div>
+                </div>
+                <div style="flex:1; text-align:center; padding:8px 4px;">
+                  <div style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:16px; color:#fff; letter-spacing:-0.04em;">8</div>
+                  <div style="font-family:'JetBrains Mono',monospace; font-size:7px; color:rgba(208,198,171,0.6); letter-spacing:0.12em; text-transform:uppercase; margin-top:3px;">Countries</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="connector"></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       PAGE 02 — Projects
+  ════════════════════════════════════════ -->
+  <section class="page-section snap-section" id="page-projects">
+    <div class="w-full max-w-6xl mx-auto px-6 md:px-16">
+      <div class="grid md:grid-cols-2 gap-12 md:gap-20 items-center">
+
+        <!-- Left: browser mockup -->
+        <div data-sc-reveal="left" style="--sc-delay:0.1s" class="order-2 md:order-1">
+          <div class="browser">
+            <div class="browser-bar">
+              <div class="browser-dot"></div>
+              <div class="browser-dot"></div>
+              <div class="browser-dot"></div>
+              <div class="browser-url">efraim.conxorbit.com/projects.html</div>
+            </div>
+            <div class="browser-content">
+              <!-- Filter bar -->
+              <div style="background:#131313; padding:10px 16px; display:flex; gap:6px; border-bottom:1px solid rgba(255,214,0,0.08);">
+                <div style="background:rgba(255,214,0,0.08); border:1px solid var(--y); padding:4px 10px; font-family:'JetBrains Mono',monospace; font-size:8px; color:var(--y); letter-spacing:0.12em; text-transform:uppercase;">All</div>
+                <div style="border:1px solid rgba(255,214,0,0.15); padding:4px 10px; font-family:'JetBrains Mono',monospace; font-size:8px; color:rgba(229,226,225,0.4); letter-spacing:0.12em; text-transform:uppercase;">Curtain Wall</div>
+                <div style="border:1px solid rgba(255,214,0,0.15); padding:4px 10px; font-family:'JetBrains Mono',monospace; font-size:8px; color:rgba(229,226,225,0.4); letter-spacing:0.12em; text-transform:uppercase;">Cladding</div>
+              </div>
+              <!-- Project grid -->
+              <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:1px; background:rgba(255,214,0,0.06);">
+                <div style="background:#1a1a1a; aspect-ratio:4/3; display:flex; flex-direction:column; justify-content:flex-end; padding:10px; overflow:hidden; position:relative;">
+                  <div style="position:absolute; inset:0; background:linear-gradient(135deg,#222,#111); opacity:0.9;"></div>
+                  <div style="position:relative; z-index:1;">
+                    <div style="width:40px; height:2px; background:var(--y); margin-bottom:4px;"></div>
+                    <div style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:10px; color:#fff; line-height:1.2;">Da Vinci<br>Towers</div>
+                  </div>
+                </div>
+                <div style="background:#1f1f1f; aspect-ratio:4/3; display:flex; flex-direction:column; justify-content:flex-end; padding:10px; overflow:hidden; position:relative;">
+                  <div style="position:absolute; inset:0; background:linear-gradient(135deg,#252525,#181818); opacity:0.9;"></div>
+                  <div style="position:relative; z-index:1;">
+                    <div style="width:30px; height:2px; background:var(--y); margin-bottom:4px;"></div>
+                    <div style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:10px; color:#fff; line-height:1.2;">Menora<br>Tower</div>
+                  </div>
+                </div>
+                <div style="background:#1a1a1a; aspect-ratio:4/3; display:flex; flex-direction:column; justify-content:flex-end; padding:10px; overflow:hidden; position:relative;">
+                  <div style="position:absolute; inset:0; background:linear-gradient(135deg,#1e1e1e,#141414); opacity:0.9;"></div>
+                  <div style="position:relative; z-index:1;">
+                    <div style="width:36px; height:2px; background:var(--y); margin-bottom:4px;"></div>
+                    <div style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:10px; color:#fff; line-height:1.2;">Microsoft<br>Campus</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: annotation -->
+        <div data-sc-reveal="right" class="order-1 md:order-2">
+          <div class="page-num mb-4">02 / 07</div>
+          <h2 class="font-head font-bold text-white mb-4"
+              style="font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing:-0.04em; line-height:1.05;">
+            Projects
+          </h2>
+          <p style="color: var(--y); font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:16px;">
+            Portfolio showcase
+          </p>
+          <p style="color: rgba(208,198,171,0.75); font-size:15px; line-height:1.65; margin-bottom:28px;">
+            120+ projects displayed in a filterable grid. Clients can browse by system type — curtain wall, cladding, structural glazing, residential, commercial. Each card links to an enquiry.
+          </p>
+          <ul style="list-style:none; padding:0; margin:0 0 32px 0; display:flex; flex-direction:column; gap:8px;">
+            <li style="display:flex; align-items:center; gap:10px; font-size:13px; color:rgba(229,226,225,0.6);">
+              <span style="color:var(--y);">—</span> Filter by system type
+            </li>
+            <li style="display:flex; align-items:center; gap:10px; font-size:13px; color:rgba(229,226,225,0.6);">
+              <span style="color:var(--y);">—</span> 12 featured projects
+            </li>
+            <li style="display:flex; align-items:center; gap:10px; font-size:13px; color:rgba(229,226,225,0.6);">
+              <span style="color:var(--y);">—</span> Staggered reveal animation on grid
+            </li>
+          </ul>
+          <a href="projects.html"
+             style="display:inline-flex; align-items:center; gap:8px; background:var(--y); color:#000; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.15em; text-transform:uppercase; padding:13px 28px; text-decoration:none; transition:background 0.3s ease;">
+            View page <span class="caption-arrow">→</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+    <div class="connector"></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       PAGE 03 — Capabilities
+  ════════════════════════════════════════ -->
+  <section class="page-section snap-section" id="page-capabilities">
+    <div class="w-full max-w-6xl mx-auto px-6 md:px-16">
+      <div class="grid md:grid-cols-2 gap-12 md:gap-20 items-center">
+
+        <div data-sc-reveal="left">
+          <div class="page-num mb-4">03 / 07</div>
+          <h2 class="font-head font-bold text-white mb-4"
+              style="font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing:-0.04em; line-height:1.05;">
+            Capabilities
+          </h2>
+          <p style="color: var(--y); font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:16px;">
+            Technical services depth
+          </p>
+          <p style="color: rgba(208,198,171,0.75); font-size:15px; line-height:1.65; margin-bottom:28px;">
+            Five core services laid out with precision — curtain wall, cladding, structural glazing, parametric rationalization, fabrication documentation. Standards compliance, scope of work, and technology stack in one authoritative page.
+          </p>
+          <ul style="list-style:none; padding:0; margin:0 0 32px 0; display:flex; flex-direction:column; gap:8px;">
+            <li style="display:flex; align-items:center; gap:10px; font-size:13px; color:rgba(229,226,225,0.6);">
+              <span style="color:var(--y);">—</span> Interactive expandable service rows
+            </li>
+            <li style="display:flex; align-items:center; gap:10px; font-size:13px; color:rgba(229,226,225,0.6);">
+              <span style="color:var(--y);">—</span> Standards: Israeli, European, structural, glazing
+            </li>
+            <li style="display:flex; align-items:center; gap:10px; font-size:13px; color:rgba(229,226,225,0.6);">
+              <span style="color:var(--y);">—</span> Scope of work timeline: concept → factory
+            </li>
+          </ul>
+          <a href="capabilities.html"
+             style="display:inline-flex; align-items:center; gap:8px; background:var(--y); color:#000; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.15em; text-transform:uppercase; padding:13px 28px; text-decoration:none; transition:background 0.3s ease;">
+            View page <span class="caption-arrow">→</span>
+          </a>
+        </div>
+
+        <div data-sc-reveal="scale" style="--sc-delay:0.15s">
+          <div class="browser">
+            <div class="browser-bar">
+              <div class="browser-dot"></div><div class="browser-dot"></div><div class="browser-dot"></div>
+              <div class="browser-url">efraim.conxorbit.com/capabilities.html</div>
+            </div>
+            <div class="browser-content">
+              <div style="background:#0d0d0d; padding:14px 16px;">
+                <!-- Capability rows -->
+                <div style="border:1px solid rgba(255,214,0,0.15); padding:10px 14px; margin-bottom:6px; display:flex; align-items:center; gap:12px; background:rgba(255,214,0,0.03);">
+                  <span style="font-family:'JetBrains Mono',monospace; font-size:9px; color:var(--y);">01</span>
+                  <span style="font-family:'Space Grotesk',sans-serif; font-size:12px; font-weight:600; color:#fff;">Curtain Wall Systems</span>
+                  <span style="margin-left:auto; font-size:10px; color:rgba(255,214,0,0.5);">↗</span>
+                </div>
+                <div style="border:1px solid rgba(255,255,255,0.06); padding:10px 14px; margin-bottom:6px; display:flex; align-items:center; gap:12px;">
+                  <span style="font-family:'JetBrains Mono',monospace; font-size:9px; color:rgba(255,214,0,0.4);">02</span>
+                  <span style="font-family:'Space Grotesk',sans-serif; font-size:12px; font-weight:600; color:rgba(255,255,255,0.6);">Envelope Cladding</span>
+                </div>
+                <div style="border:1px solid rgba(255,255,255,0.06); padding:10px 14px; margin-bottom:6px; display:flex; align-items:center; gap:12px;">
+                  <span style="font-family:'JetBrains Mono',monospace; font-size:9px; color:rgba(255,214,0,0.4);">03</span>
+                  <span style="font-family:'Space Grotesk',sans-serif; font-size:12px; font-weight:600; color:rgba(255,255,255,0.6);">Structural Glazing</span>
+                </div>
+                <div style="border:1px solid rgba(255,255,255,0.06); padding:10px 14px; margin-bottom:6px; display:flex; align-items:center; gap:12px;">
+                  <span style="font-family:'JetBrains Mono',monospace; font-size:9px; color:rgba(255,214,0,0.4);">04</span>
+                  <span style="font-family:'Space Grotesk',sans-serif; font-size:12px; font-weight:600; color:rgba(255,255,255,0.6);">Parametric Rationalization</span>
+                </div>
+                <div style="border:1px solid rgba(255,255,255,0.06); padding:10px 14px; display:flex; align-items:center; gap:12px;">
+                  <span style="font-family:'JetBrains Mono',monospace; font-size:9px; color:rgba(255,214,0,0.4);">05</span>
+                  <span style="font-family:'Space Grotesk',sans-serif; font-size:12px; font-weight:600; color:rgba(255,255,255,0.6);">Fabrication Documentation</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="connector"></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       PAGE 04 — Parametric
+  ════════════════════════════════════════ -->
+  <section class="page-section snap-section" id="page-parametric">
+    <div class="w-full max-w-6xl mx-auto px-6 md:px-16">
+      <div class="grid md:grid-cols-2 gap-12 md:gap-20 items-center">
+
+        <div data-sc-reveal="left" class="order-2 md:order-1">
+          <div class="browser">
+            <div class="browser-bar">
+              <div class="browser-dot"></div><div class="browser-dot"></div><div class="browser-dot"></div>
+              <div class="browser-url">efraim.conxorbit.com/parametric.html</div>
+            </div>
+            <div class="browser-content">
+              <div style="background:#0a0a0a; padding:16px;">
+                <!-- Workflow steps -->
+                <div style="display:flex; gap:0; align-items:stretch; margin-bottom:12px;">
+                  <div style="flex:1; background:rgba(255,214,0,0.06); border:1px solid rgba(255,214,0,0.2); padding:10px 8px; text-align:center;">
+                    <div style="font-family:'JetBrains Mono',monospace; font-size:7px; color:var(--y); margin-bottom:4px; text-transform:uppercase; letter-spacing:0.1em;">01</div>
+                    <div style="font-size:9px; color:#fff; font-weight:600;">Concept</div>
+                  </div>
+                  <div style="width:1px; background:rgba(255,214,0,0.2); flex-shrink:0;"></div>
+                  <div style="flex:1; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06); border-left:0; padding:10px 8px; text-align:center;">
+                    <div style="font-family:'JetBrains Mono',monospace; font-size:7px; color:rgba(255,214,0,0.4); margin-bottom:4px; text-transform:uppercase; letter-spacing:0.1em;">02</div>
+                    <div style="font-size:9px; color:rgba(255,255,255,0.5); font-weight:600;">Model</div>
+                  </div>
+                  <div style="width:1px; background:rgba(255,255,255,0.06); flex-shrink:0;"></div>
+                  <div style="flex:1; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06); border-left:0; padding:10px 8px; text-align:center;">
+                    <div style="font-family:'JetBrains Mono',monospace; font-size:7px; color:rgba(255,214,0,0.4); margin-bottom:4px; text-transform:uppercase; letter-spacing:0.1em;">03</div>
+                    <div style="font-size:9px; color:rgba(255,255,255,0.5); font-weight:600;">Rationalise</div>
+                  </div>
+                  <div style="width:1px; background:rgba(255,255,255,0.06); flex-shrink:0;"></div>
+                  <div style="flex:1; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06); border-left:0; padding:10px 8px; text-align:center;">
+                    <div style="font-family:'JetBrains Mono',monospace; font-size:7px; color:rgba(255,214,0,0.4); margin-bottom:4px; text-transform:uppercase; letter-spacing:0.1em;">04</div>
+                    <div style="font-size:9px; color:rgba(255,255,255,0.5); font-weight:600;">Fabricate</div>
+                  </div>
+                </div>
+                <!-- Metric callout -->
+                <div style="background:rgba(255,214,0,0.05); border:1px solid rgba(255,214,0,0.15); padding:12px 14px; display:flex; justify-content:space-between; align-items:center;">
+                  <div>
+                    <div style="font-family:'Space Grotesk',sans-serif; font-size:22px; font-weight:700; color:var(--y); letter-spacing:-0.04em;">4,200 → 38</div>
+                    <div style="font-family:'JetBrains Mono',monospace; font-size:8px; color:rgba(208,198,171,0.6); text-transform:uppercase; letter-spacing:0.1em; margin-top:3px;">Panel types rationalised</div>
+                  </div>
+                  <div style="font-family:'JetBrains Mono',monospace; font-size:8px; color:var(--y);">±0.5mm</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div data-sc-reveal="right" class="order-1 md:order-2">
+          <div class="page-num mb-4">04 / 07</div>
+          <h2 class="font-head font-bold text-white mb-4"
+              style="font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing:-0.04em; line-height:1.05;">
+            Parametric
+          </h2>
+          <p style="color: var(--y); font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:16px;">
+            Geometry → fabrication
+          </p>
+          <p style="color: rgba(208,198,171,0.75); font-size:15px; line-height:1.65; margin-bottom:28px;">
+            The most technically differentiated page. Explains how complex freeform geometry is rationalised into manufacturable panels — with real project metrics, a 4-step workflow, and a video demonstration.
+          </p>
+          <a href="parametric.html"
+             style="display:inline-flex; align-items:center; gap:8px; background:var(--y); color:#000; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.15em; text-transform:uppercase; padding:13px 28px; text-decoration:none;">
+            View page <span class="caption-arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="connector"></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       PAGE 05 — Platforms
+  ════════════════════════════════════════ -->
+  <section class="page-section snap-section" id="page-platforms">
+    <div class="w-full max-w-6xl mx-auto px-6 md:px-16">
+      <div class="grid md:grid-cols-2 gap-12 md:gap-20 items-center">
+
+        <div data-sc-reveal="left">
+          <div class="page-num mb-4">05 / 07</div>
+          <h2 class="font-head font-bold text-white mb-4"
+              style="font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing:-0.04em; line-height:1.05;">
+            Platforms
+          </h2>
+          <p style="color: var(--y); font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:16px;">
+            Proprietary tools advantage
+          </p>
+          <p style="color: rgba(208,198,171,0.75); font-size:15px; line-height:1.65; margin-bottom:28px;">
+            PanelX and FlatForge — two in-house digital platforms that give L. Efraim a unique competitive edge. Detailed feature breakdowns with visual mockups reinforce the high-tech positioning.
+          </p>
+          <ul style="list-style:none; padding:0; margin:0 0 32px 0; display:flex; flex-direction:column; gap:8px;">
+            <li style="display:flex; align-items:center; gap:10px; font-size:13px; color:rgba(229,226,225,0.6);">
+              <span style="color:var(--y);">—</span> PanelX: real-time panel management
+            </li>
+            <li style="display:flex; align-items:center; gap:10px; font-size:13px; color:rgba(229,226,225,0.6);">
+              <span style="color:var(--y);">—</span> FlatForge: flat-pattern generation
+            </li>
+          </ul>
+          <a href="platforms.html"
+             style="display:inline-flex; align-items:center; gap:8px; background:var(--y); color:#000; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.15em; text-transform:uppercase; padding:13px 28px; text-decoration:none;">
+            View page <span class="caption-arrow">→</span>
+          </a>
+        </div>
+
+        <div data-sc-reveal="scale" style="--sc-delay:0.15s">
+          <div class="browser">
+            <div class="browser-bar">
+              <div class="browser-dot"></div><div class="browser-dot"></div><div class="browser-dot"></div>
+              <div class="browser-url">efraim.conxorbit.com/platforms.html</div>
+            </div>
+            <div class="browser-content">
+              <div style="background:#0e0e0e; padding:14px 16px;">
+                <!-- Platform cards -->
+                <div style="background:rgba(255,214,0,0.04); border:1px solid rgba(255,214,0,0.2); padding:14px; margin-bottom:8px;">
+                  <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+                    <div style="width:28px; height:28px; background:var(--y); display:flex; align-items:center; justify-content:center;">
+                      <span style="font-family:'JetBrains Mono',monospace; font-size:8px; font-weight:700; color:#000;">PX</span>
+                    </div>
+                    <div>
+                      <div style="font-family:'Space Grotesk',sans-serif; font-size:13px; font-weight:700; color:#fff;">PanelX</div>
+                      <div style="font-family:'JetBrains Mono',monospace; font-size:8px; color:rgba(255,214,0,0.6); text-transform:uppercase; letter-spacing:0.1em;">Panel Optimisation Engine</div>
+                    </div>
+                  </div>
+                  <div style="height:2px; background:rgba(255,214,0,0.1); margin-bottom:8px;"></div>
+                  <div style="font-size:10px; color:rgba(208,198,171,0.6); line-height:1.5;">Real-time panel geometry management and cost optimisation for complex façade systems.</div>
+                </div>
+                <div style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.08); padding:14px;">
+                  <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+                    <div style="width:28px; height:28px; border:1px solid rgba(255,214,0,0.4); display:flex; align-items:center; justify-content:center;">
+                      <span style="font-family:'JetBrains Mono',monospace; font-size:8px; font-weight:700; color:var(--y);">FF</span>
+                    </div>
+                    <div>
+                      <div style="font-family:'Space Grotesk',sans-serif; font-size:13px; font-weight:700; color:rgba(255,255,255,0.7);">FlatForge</div>
+                      <div style="font-family:'JetBrains Mono',monospace; font-size:8px; color:rgba(255,214,0,0.4); text-transform:uppercase; letter-spacing:0.1em;">Flat-Pattern Generation</div>
+                    </div>
+                  </div>
+                  <div style="font-size:10px; color:rgba(208,198,171,0.4); line-height:1.5;">Automated flat-pattern generation from 3D models to CNC-ready cut files.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="connector"></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       PAGE 06 — About
+  ════════════════════════════════════════ -->
+  <section class="page-section snap-section" id="page-about">
+    <div class="w-full max-w-6xl mx-auto px-6 md:px-16">
+      <div class="grid md:grid-cols-2 gap-12 md:gap-20 items-center">
+
+        <div data-sc-reveal="left" class="order-2 md:order-1">
+          <div class="browser">
+            <div class="browser-bar">
+              <div class="browser-dot"></div><div class="browser-dot"></div><div class="browser-dot"></div>
+              <div class="browser-url">efraim.conxorbit.com/about.html</div>
+            </div>
+            <div class="browser-content">
+              <div style="background:#0a0a0a; padding:16px;">
+                <!-- Timeline -->
+                <div style="font-family:'JetBrains Mono',monospace; font-size:8px; color:rgba(255,214,0,0.5); text-transform:uppercase; letter-spacing:0.15em; margin-bottom:10px;">Company Timeline</div>
+                <div style="border-left:2px solid rgba(255,214,0,0.3); padding-left:14px; display:flex; flex-direction:column; gap:8px;">
+                  <div style="display:flex; gap:12px; align-items:baseline;">
+                    <span style="font-family:'JetBrains Mono',monospace; font-size:9px; color:var(--y); min-width:32px;">1994</span>
+                    <span style="font-size:11px; color:rgba(255,255,255,0.8);">Founded in Rishon LeZion</span>
+                  </div>
+                  <div style="display:flex; gap:12px; align-items:baseline;">
+                    <span style="font-family:'JetBrains Mono',monospace; font-size:9px; color:rgba(255,214,0,0.5); min-width:32px;">2002</span>
+                    <span style="font-size:11px; color:rgba(255,255,255,0.5);">First high-rise curtain wall</span>
+                  </div>
+                  <div style="display:flex; gap:12px; align-items:baseline;">
+                    <span style="font-family:'JetBrains Mono',monospace; font-size:9px; color:rgba(255,214,0,0.5); min-width:32px;">2010</span>
+                    <span style="font-size:11px; color:rgba(255,255,255,0.5);">Parametric capability launch</span>
+                  </div>
+                  <div style="display:flex; gap:12px; align-items:baseline;">
+                    <span style="font-family:'JetBrains Mono',monospace; font-size:9px; color:rgba(255,214,0,0.5); min-width:32px;">2020</span>
+                    <span style="font-size:11px; color:rgba(255,255,255,0.5);">PanelX & FlatForge built</span>
+                  </div>
+                  <div style="display:flex; gap:12px; align-items:baseline;">
+                    <span style="font-family:'JetBrains Mono',monospace; font-size:9px; color:var(--y); min-width:32px;">2026</span>
+                    <span style="font-size:11px; color:rgba(255,255,255,0.8);">New digital presence</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div data-sc-reveal="right" class="order-1 md:order-2">
+          <div class="page-num mb-4">06 / 07</div>
+          <h2 class="font-head font-bold text-white mb-4"
+              style="font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing:-0.04em; line-height:1.05;">
+            About
+          </h2>
+          <p style="color: var(--y); font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:16px;">
+            Heritage & values
+          </p>
+          <p style="color: rgba(208,198,171,0.75); font-size:15px; line-height:1.65; margin-bottom:28px;">
+            Thirty years of precision — told as a timeline and four core differentiators. The leadership quote grounds the technical content in human authorship. Metrics, materials, and a clear voice.
+          </p>
+          <a href="about.html"
+             style="display:inline-flex; align-items:center; gap:8px; background:var(--y); color:#000; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.15em; text-transform:uppercase; padding:13px 28px; text-decoration:none;">
+            View page <span class="caption-arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="connector"></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       PAGE 07 — Contact
+  ════════════════════════════════════════ -->
+  <section class="page-section snap-section" id="page-contact">
+    <div class="w-full max-w-6xl mx-auto px-6 md:px-16">
+      <div class="grid md:grid-cols-2 gap-12 md:gap-20 items-center">
+
+        <div data-sc-reveal="left">
+          <div class="page-num mb-4">07 / 07</div>
+          <h2 class="font-head font-bold text-white mb-4"
+              style="font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing:-0.04em; line-height:1.05;">
+            Contact
+          </h2>
+          <p style="color: var(--y); font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:16px;">
+            Project enquiry & conversion
+          </p>
+          <p style="color: rgba(208,198,171,0.75); font-size:15px; line-height:1.65; margin-bottom:28px;">
+            A two-column layout: full project enquiry form on the left, direct contact details on the right. Accessible, validated, with office hours and map. Converts intent into conversation.
+          </p>
+          <ul style="list-style:none; padding:0; margin:0 0 32px 0; display:flex; flex-direction:column; gap:8px;">
+            <li style="display:flex; align-items:center; gap:10px; font-size:13px; color:rgba(229,226,225,0.6);">
+              <span style="color:var(--y);">—</span> 7-field project enquiry form
+            </li>
+            <li style="display:flex; align-items:center; gap:10px; font-size:13px; color:rgba(229,226,225,0.6);">
+              <span style="color:var(--y);">—</span> Direct phone, email, address
+            </li>
+            <li style="display:flex; align-items:center; gap:10px; font-size:13px; color:rgba(229,226,225,0.6);">
+              <span style="color:var(--y);">—</span> Office map + hours
+            </li>
+          </ul>
+          <a href="contact.html"
+             style="display:inline-flex; align-items:center; gap:8px; background:var(--y); color:#000; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.15em; text-transform:uppercase; padding:13px 28px; text-decoration:none;">
+            View page <span class="caption-arrow">→</span>
+          </a>
+        </div>
+
+        <div data-sc-reveal="scale" style="--sc-delay:0.15s">
+          <div class="browser">
+            <div class="browser-bar">
+              <div class="browser-dot"></div><div class="browser-dot"></div><div class="browser-dot"></div>
+              <div class="browser-url">efraim.conxorbit.com/contact.html</div>
+            </div>
+            <div class="browser-content">
+              <div style="background:#0e0e0e; padding:14px 16px;">
+                <div style="font-family:'JetBrains Mono',monospace; font-size:8px; color:var(--y); text-transform:uppercase; letter-spacing:0.15em; margin-bottom:12px;">Project Enquiry Form</div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:6px;">
+                  <div style="background:#1b1c1c; border:1px solid rgba(255,214,0,0.12); padding:8px 10px;">
+                    <div style="font-family:'JetBrains Mono',monospace; font-size:7px; color:rgba(255,214,0,0.5); text-transform:uppercase; margin-bottom:4px;">Full Name *</div>
+                    <div style="height:8px; background:rgba(255,255,255,0.06);"></div>
+                  </div>
+                  <div style="background:#1b1c1c; border:1px solid rgba(255,255,255,0.06); padding:8px 10px;">
+                    <div style="font-family:'JetBrains Mono',monospace; font-size:7px; color:rgba(255,255,255,0.3); text-transform:uppercase; margin-bottom:4px;">Company</div>
+                    <div style="height:8px; background:rgba(255,255,255,0.04);"></div>
+                  </div>
+                </div>
+                <div style="background:#1b1c1c; border:1px solid rgba(255,255,255,0.06); padding:8px 10px; margin-bottom:6px;">
+                  <div style="font-family:'JetBrains Mono',monospace; font-size:7px; color:rgba(255,255,255,0.3); text-transform:uppercase; margin-bottom:4px;">Project Brief *</div>
+                  <div style="height:24px; background:rgba(255,255,255,0.03);"></div>
+                </div>
+                <div style="background:var(--y); padding:9px 14px; display:inline-flex; align-items:center; gap:6px;">
+                  <span style="font-family:'JetBrains Mono',monospace; font-size:9px; font-weight:700; color:#000; text-transform:uppercase; letter-spacing:0.12em;">Send Enquiry</span>
+                  <span style="color:#000; font-size:10px;">→</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="connector"></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       FINAL CTA
+  ════════════════════════════════════════ -->
+  <section class="snap-section relative flex flex-col items-center justify-center text-center px-6 overflow-hidden" id="enter">
+    <div style="position:absolute; inset:0; background:radial-gradient(ellipse at center, rgba(255,214,0,0.08) 0%, transparent 65%); pointer-events:none;"></div>
+    <div style="position:absolute; inset:0; background-image:linear-gradient(rgba(255,214,0,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,214,0,0.04) 1px, transparent 1px); background-size:72px 72px; pointer-events:none;"></div>
+
+    <div class="relative z-10 max-w-2xl mx-auto">
+      <div data-sc-reveal style="--sc-delay:0.0s"
+           style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.18em; color:rgba(255,214,0,0.5); text-transform:uppercase; margin-bottom:28px;">
+        The site is live — explore it now
+      </div>
+      <h2 data-sc-reveal style="--sc-delay:0.15s"
+          class="font-head font-bold text-white mb-6"
+          style="font-size: clamp(2.4rem, 6vw, 4.8rem); letter-spacing:-0.05em; line-height:1.0;">
+        Ready to see the<br><span style="color: var(--y);">full site?</span>
+      </h2>
+      <p data-sc-reveal style="--sc-delay:0.3s"
+         style="color: rgba(208,198,171,0.7); font-size:16px; line-height:1.7; margin-bottom:44px; max-width:480px; margin-left:auto; margin-right:auto;">
+        Every page is live, linked, and ready. Open the site, click through the navigation, and experience the full design as a visitor would.
+      </p>
+      <div data-sc-reveal style="--sc-delay:0.45s" class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="index.html"
+           style="display:inline-flex; align-items:center; gap:12px; background:var(--y); color:#000; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.18em; text-transform:uppercase; padding:18px 40px; text-decoration:none; font-weight:700; transition:all 0.3s ease; box-shadow: 0 0 40px rgba(255,214,0,0.2);">
+          Enter the site <span style="font-size:16px; animation: arrowBounce 2s ease infinite; display:inline-block;">→</span>
+        </a>
+        <a href="#intro"
+           style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.14em; color:rgba(255,214,0,0.5); text-decoration:none; text-transform:uppercase; transition:color 0.3s ease;">
+          Back to top ↑
+        </a>
+      </div>
+    </div>
+
+    <!-- Corner branding -->
+    <div style="position:absolute; bottom:28px; left:40px; font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:0.15em; color:rgba(255,214,0,0.25); text-transform:uppercase;">L. Efraim Ltd. · © 2026</div>
+    <div style="position:absolute; bottom:28px; right:40px; font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:0.15em; color:rgba(255,214,0,0.25); text-transform:uppercase;">Built with precision</div>
+  </section>
+
+  <script>
+    // Scroll progress
+    const fill = document.getElementById('scrollFill');
+    window.addEventListener('scroll', () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      fill.style.height = (window.scrollY / max * 100) + '%';
+    }, { passive: true });
+
+    // Reveal on scroll
+    const reveals = document.querySelectorAll('[data-sc-reveal]');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+    reveals.forEach(el => io.observe(el));
+
+    // Bounce animation keyframe for caption arrows
+    const style = document.createElement('style');
+    style.textContent = `@keyframes arrowBounce { 0%,100%{transform:translateX(0)} 50%{transform:translateX(5px)} } @keyframes cueBounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(8px)} }`;
+    document.head.appendChild(style);
+  </script>
+
+</body>
+</html>
